@@ -1,0 +1,620 @@
+/* =========================
+   VARIABLES
+========================= */
+:root {
+	--color-office: #2271b1;
+	--color-cubicle: #8c8f94;
+	--color-meeting: #9b51e0;
+
+	--color-printer: #d62b27;
+	--color-bathroom: #1565c0;
+	--color-break: #e0741a;
+	--color-stairwell: #46525c;
+	--color-elevator: #0a9c8d;
+	--color-vestibule: #8a5a34;
+	--color-lounge: #c2437a;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.omd-frontend-wrap {
+	max-width: 100%;
+}
+
+.omd-fe-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.omd-fe-tabs {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.omd-fe-tab-btn {
+	padding: 8px 16px;
+	border: 1px solid #ccc;
+	background: #f5f5f5;
+	color: #23282d;
+	border-radius: 4px;
+	cursor: pointer;
+	font-weight: 600;
+	font-family: inherit;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.omd-fe-tab-btn.active {
+	background: var(--color-office);
+	color: #fff;
+	border-color: var(--color-office);
+}
+
+.omd-fe-search {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex: 1 1 280px;
+	max-width: 440px;
+	min-width: 220px;
+	margin-left: auto;
+}
+
+.omd-fe-search-label {
+	font-size: 14px;
+	font-weight: 700;
+	color: #1d2327;
+	white-space: nowrap;
+}
+
+.omd-fe-search-input {
+	width: 100%;
+	min-width: 0;
+	padding: 11px 14px 11px 40px;
+	font-size: 16px;
+	line-height: 1.3;
+	border: 2px solid var(--color-office);
+	border-radius: 6px;
+	background-color: #fff;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%232271b1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='16.5' y1='16.5' x2='21' y2='21'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: 12px center;
+	box-shadow: 0 2px 8px rgba(34, 113, 177, 0.14);
+}
+
+.omd-fe-search-input:focus {
+	outline: none;
+	border-color: #135e96;
+	box-shadow: 0 0 0 3px rgba(34, 113, 177, 0.22), 0 2px 8px rgba(34, 113, 177, 0.14);
+}
+
+.omd-fe-search-input::placeholder {
+	color: #646970;
+}
+
+/* =========================
+   LEGEND
+========================= */
+.omd-legend {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 24px;
+	margin-bottom: 16px;
+	padding: 12px 16px;
+	background: #f8f8f8;
+	border: 1px solid #e2e2e2;
+	border-radius: 6px;
+	font-size: 13px;
+}
+
+.omd-legend-group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+	align-items: center;
+	flex: 1 1 auto;
+}
+
+@media (max-width: 640px) {
+	.omd-fe-search {
+		flex: 1 1 100%;
+		max-width: none;
+		margin-left: 0;
+	}
+}
+
+.omd-legend-departments {
+	border-left: 2px solid #ddd;
+	padding-left: 18px;
+}
+
+.omd-legend-heading {
+	font-weight: 700;
+	margin-right: 4px;
+	color: #444;
+}
+
+.omd-legend-swatch {
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	border-radius: 3px;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	flex-shrink: 0;
+}
+
+.omd-legend-office {
+	background: var(--color-office);
+}
+
+.omd-legend-cubicle {
+	background: var(--color-cubicle);
+}
+
+.omd-legend-dept {
+	border-radius: 50%;
+}
+
+.omd-legend-item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	white-space: nowrap;
+}
+
+/* Legend icons now EXACTLY match markers */
+.omd-legend-icon {
+	width: 34px;
+	height: 34px;
+	position: relative;
+	border-radius: 50%;
+	border: 2px solid #fff;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+	display: inline-block;
+}
+
+/* =========================
+   CANVAS
+========================= */
+.omd-fe-canvas {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 2400 / 1094;
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: top left;
+	border: 1px solid #e0e0e0;
+	overflow: visible;
+}
+
+/* =========================
+   MARKERS BASE
+========================= */
+.omd-fe-marker {
+	position: absolute;
+	transform: translate(-50%, -50%);
+	cursor: default;
+	z-index: 1;
+	transition: transform 0.12s ease;
+}
+
+.omd-fe-marker:is(:hover, .omd-fe-highlight) {
+	z-index: 20;
+}
+
+/* =========================
+   LABELS
+========================= */
+.omd-fe-label {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	line-height: 1.2;
+	background: rgba(255, 255, 255, 0.97);
+	border: 2px solid rgba(0, 0, 0, 0.2);
+	border-radius: 4px;
+	padding: 4px 8px;
+	white-space: nowrap;
+	font-size: clamp(12px, 0.75vw, 15px);
+	pointer-events: none;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+	min-width: 48px;
+}
+
+.omd-fe-label.omd-fe-label-meeting {
+	background: rgba(255, 255, 255, 0.97);
+	border-color: var(--color-meeting);
+}
+
+.omd-fe-number {
+	font-weight: 700;
+	font-size: 0.85em;
+	color: #444;
+	margin-bottom: 1px;
+}
+
+.omd-fe-name {
+	font-weight: 700;
+	font-size: 1em;
+	color: #111;
+	letter-spacing: 0.01em;
+}
+
+.omd-fe-dept {
+	font-size: 0.75em;
+	font-weight: 600;
+	color: #555;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	margin-top: 1px;
+}
+
+.omd-fe-title {
+	color: #333;
+	font-weight: 500;
+	font-size: 0.82em;
+	margin-top: 2px;
+}
+
+.omd-fe-vacant-text {
+	color: #b32d2e;
+	font-style: italic;
+	font-weight: 600;
+	font-size: 0.95em;
+}
+
+/* Department-colored name badge */
+.omd-fe-label.omd-fe-has-dept {
+	padding: 0;
+	overflow: hidden;
+	border: 2px solid var(--dept-color);
+	background: #fff;
+}
+
+.omd-fe-has-dept .omd-fe-number {
+	display: block;
+	width: 100%;
+	text-align: center;
+	padding: 2px 8px 0;
+	background: #fff;
+}
+
+.omd-fe-has-dept .omd-fe-name {
+	display: block;
+	width: 100%;
+	text-align: center;
+	background: var(--dept-color);
+	color: #fff;
+	font-size: clamp(13px, 0.85vw, 17px);
+	font-weight: 700;
+	padding: 5px 12px;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+	line-height: 1.15;
+}
+
+.omd-fe-has-dept .omd-fe-dept {
+	display: block;
+	width: 100%;
+	text-align: center;
+	padding: 2px 8px;
+	background: color-mix(in srgb, var(--dept-color) 18%, white);
+	color: var(--dept-color);
+	font-size: 0.72em;
+}
+
+.omd-fe-has-dept .omd-fe-title {
+	display: block;
+	width: 100%;
+	text-align: center;
+	padding: 3px 8px 5px;
+	background: #fff;
+	color: #333;
+}
+
+.omd-fe-multi-dept .omd-fe-dept-stripes {
+	display: flex;
+	width: 100%;
+	height: 5px;
+	overflow: hidden;
+}
+
+.omd-fe-multi-dept .omd-fe-dept-stripes span {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.omd-fe-multi-dept .omd-fe-name {
+	background: var(--dept-color);
+}
+
+/* Office room number — hover only */
+.omd-fe-room-number {
+	display: none;
+	position: absolute;
+	left: 50%;
+	bottom: calc(100% + 6px);
+	transform: translateX(-50%);
+	background: #1d2327;
+	color: #fff;
+	padding: 4px 10px;
+	border-radius: 4px;
+	font-size: 12px;
+	font-weight: 700;
+	white-space: nowrap;
+	z-index: 25;
+	pointer-events: none;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.omd-fe-marker.omd-fe-office:is(:hover, .omd-fe-highlight) .omd-fe-room-number {
+	display: block;
+}
+
+.omd-fe-marker:hover .omd-fe-label,
+.omd-fe-marker.omd-fe-highlight .omd-fe-label {
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
+	transform: scale(1.08);
+}
+
+.omd-fe-marker:hover .omd-fe-label:not(.omd-fe-has-dept),
+.omd-fe-marker.omd-fe-highlight .omd-fe-label:not(.omd-fe-has-dept) {
+	border-color: var(--color-office);
+	background: #fff;
+}
+
+.omd-fe-marker:hover .omd-fe-has-dept .omd-fe-name,
+.omd-fe-marker.omd-fe-highlight .omd-fe-has-dept .omd-fe-name {
+	font-size: clamp(14px, 0.95vw, 18px);
+	padding: 6px 14px;
+}
+
+/* =========================
+   ICON BASE
+========================= */
+.omd-fe-icon-glyph {
+	display: block;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 24px;
+	height: 24px;
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: center;
+}
+
+/* =========================
+   ICON TYPES (SINGLE SOURCE OF TRUTH)
+========================= */
+
+.omd-fe-icononly.omd-fe-bathroom,
+.omd-legend-icon.omd-fe-bathroom { background: var(--color-bathroom); }
+.omd-fe-icononly.omd-fe-printer,
+.omd-legend-icon.omd-fe-printer { background: var(--color-printer); }
+.omd-fe-icononly.omd-fe-break_room,
+.omd-legend-icon.omd-fe-break_room { background: var(--color-break); }
+.omd-fe-icononly.omd-fe-stairwell,
+.omd-legend-icon.omd-fe-stairwell { background: var(--color-stairwell); }
+.omd-fe-icononly.omd-fe-elevator,
+.omd-legend-icon.omd-fe-elevator { background: var(--color-elevator); }
+.omd-fe-icononly.omd-fe-vestibule,
+.omd-legend-icon.omd-fe-vestibule { background: var(--color-vestibule); }
+.omd-fe-icononly.omd-fe-lounge,
+.omd-legend-icon.omd-fe-lounge { background: var(--color-lounge); }
+
+/* =========================
+   ICON GLYPHS (SHARED MAP + LEGEND)
+========================= */
+
+.omd-fe-bathroom .omd-fe-icon-glyph {
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='4 1 18 21'><circle cx='8' cy='4' r='2' fill='%23ffffff'/><path d='M8 7c-1.7 0-3 1.3-3 3v4h1.5v7h3v-7H11V10c0-1.7-1.3-3-3-3z' fill='%23ffffff'/><circle cx='17' cy='4' r='2' fill='%23ffffff'/><path d='M14.5 8h5L21 12h-2v8h-2v-5h-1v5h-2v-8h-2z' fill='%23ffffff'/></svg>");
+}
+
+.omd-fe-printer .omd-fe-icon-glyph {
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='3 2 18 20'><path d='M6 9V3h12v6' fill='none' stroke='%23ffffff' stroke-width='1.8'/><rect x='4' y='9' width='16' height='8' rx='1' fill='none' stroke='%23ffffff' stroke-width='1.8'/><rect x='7' y='14' width='10' height='7' fill='none' stroke='%23ffffff' stroke-width='1.8'/></svg>");
+}
+
+.omd-fe-break_room .omd-fe-icon-glyph {
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='3 3 18 16'><path d='M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z' fill='none' stroke='%23ffffff' stroke-width='1.8'/><path d='M17 9.5h1.5a2 2 0 0 1 0 4H17' fill='none' stroke='%23ffffff' stroke-width='1.8'/></svg>");
+}
+
+.omd-fe-stairwell .omd-fe-icon-glyph {
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='1 4 22 18'><path d='M2 21v-4h4v-3h4v-3h4v-3h4v-3h4v16H2z' fill='%23ffffff'/></svg>");
+}
+
+.omd-fe-elevator .omd-fe-icon-glyph {
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='3 2 18 20'><rect x='4' y='3' width='16' height='18' rx='1.5' fill='none' stroke='%23ffffff' stroke-width='1.8'/><path d='M12 6.5l-2.5 3h5z' fill='%23ffffff'/><path d='M12 17.5l-2.5-3h5z' fill='%23ffffff'/></svg>");
+}
+
+.omd-fe-vestibule .omd-fe-icon-glyph {
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='3 2 19 20'><rect x='4' y='3' width='11' height='18' fill='none' stroke='%23ffffff' stroke-width='1.8'/></svg>");
+}
+
+.omd-fe-lounge .omd-fe-icon-glyph {
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='1.5 7 21 13'><rect x='3' y='11' width='18' height='6' rx='1' fill='none' stroke='%23ffffff' stroke-width='1.7'/></svg>");
+}
+
+/* Meeting icon — conference table with seats */
+.omd-fe-meeting-icon .omd-fe-icon-glyph {
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20'><rect x='5' y='10' width='14' height='5' rx='1' fill='none' stroke='%23ffffff' stroke-width='1.6'/><circle cx='5' cy='7' r='1.5' fill='%23ffffff'/><circle cx='12' cy='4.5' r='1.5' fill='%23ffffff'/><circle cx='19' cy='7' r='1.5' fill='%23ffffff'/><circle cx='5' cy='18' r='1.5' fill='%23ffffff'/><circle cx='19' cy='18' r='1.5' fill='%23ffffff'/></svg>");
+}
+
+.omd-legend-icon.omd-fe-meeting-icon {
+	background: var(--color-meeting);
+}
+
+/* =========================
+   FACILITY MARKERS (floor plan)
+========================= */
+.omd-fe-marker.omd-fe-facility {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: nowrap;
+	align-items: center;
+	background: transparent;
+}
+
+.omd-fe-facility-icon {
+	position: relative;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	border: 2.5px solid #fff;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+	flex-shrink: 0;
+}
+
+.omd-fe-printer-name {
+	display: none;
+	position: absolute;
+	left: calc(100% + 8px);
+	top: 50%;
+	transform: translateY(-50%);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.2;
+	color: #1d2327;
+	background: #fff;
+	border: 1px solid rgba(0, 0, 0, 0.2);
+	border-radius: 4px;
+	padding: 4px 10px;
+	white-space: nowrap;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+	z-index: 25;
+	pointer-events: none;
+}
+
+.omd-fe-marker.omd-fe-facility-printer:is(:hover, .omd-fe-highlight) .omd-fe-printer-name {
+	display: block;
+}
+
+.omd-fe-marker.omd-fe-facility.omd-fe-bathroom .omd-fe-facility-icon {
+	background: var(--color-bathroom);
+}
+
+.omd-fe-marker.omd-fe-facility.omd-fe-printer .omd-fe-facility-icon {
+	background: var(--color-printer);
+}
+
+.omd-fe-marker.omd-fe-facility.omd-fe-break_room .omd-fe-facility-icon {
+	background: var(--color-break);
+}
+
+.omd-fe-marker.omd-fe-facility.omd-fe-stairwell .omd-fe-facility-icon {
+	background: var(--color-stairwell);
+}
+
+.omd-fe-marker.omd-fe-facility.omd-fe-elevator .omd-fe-facility-icon {
+	background: var(--color-elevator);
+}
+
+.omd-fe-marker.omd-fe-facility.omd-fe-vestibule .omd-fe-facility-icon {
+	background: var(--color-vestibule);
+}
+
+.omd-fe-marker.omd-fe-facility.omd-fe-lounge .omd-fe-facility-icon {
+	background: var(--color-lounge);
+}
+
+.omd-fe-marker.omd-fe-facility:is(:hover, .omd-fe-highlight) .omd-fe-facility-icon {
+	transform: scale(1.15);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================
+   ICON ONLY MARKERS (legacy / unused on map)
+========================= */
+.omd-fe-icononly {
+	width: 34px;
+	height: 34px;
+	position: absolute;
+	border-radius: 50%;
+	border: 2.5px solid #fff;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+	cursor: default;
+	transition: transform 0.15s ease;
+}
+
+.omd-fe-icononly:is(:hover, .omd-fe-highlight) {
+	transform: translate(-50%, -50%) scale(1.5);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================
+   MEETING STACK
+========================= */
+.omd-fe-meeting-stack {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 5px;
+}
+
+.omd-fe-meeting-icon {
+	position: relative;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: var(--color-meeting);
+	border: 2.5px solid #fff;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+	flex-shrink: 0;
+}
+
+.omd-fe-meeting-icon .omd-fe-icon-glyph {
+	width: 24px;
+	height: 24px;
+}
+
+/* =========================
+   HOVER CARD
+========================= */
+.omd-fe-hovercard {
+	display: none;
+	position: absolute;
+	bottom: calc(100% + 6px);
+	left: 50%;
+	transform: translateX(-50%);
+	background: #1d2327;
+	color: #fff;
+	padding: 6px 12px;
+	border-radius: 4px;
+	font-size: 12px;
+	max-width: 260px;
+	text-align: center;
+	white-space: nowrap;
+	z-index: 25;
+	pointer-events: none;
+}
+
+.omd-fe-marker:is(:hover, .omd-fe-highlight) .omd-fe-notes-hover {
+	display: block;
+}
+
+/* =========================
+   DIM STATE
+========================= */
+.omd-fe-marker.omd-fe-dimmed {
+	opacity: 0.12;
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+.screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	white-space: nowrap;
+}

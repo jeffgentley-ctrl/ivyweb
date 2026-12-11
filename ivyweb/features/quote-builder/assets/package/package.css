@@ -1,0 +1,219 @@
+/* Trash Flow proposal package — the 2026 Full Packet look at reading size.
+   Rendered by dompdf: tables for layout, no flexbox/grid, no CSS variables.
+   Lime #b5d334 · dark green #3b665c · ink #111 */
+
+@page { size: letter; margin: .45in 0 .6in; }
+@page :first { margin: 0; }
+
+.pkg { line-height: 1.2; font-family: "TF Catamaran", helvetica, sans-serif; color: #111; font-size: 10pt; }
+.pkg p { margin: 0; }
+
+/* ---- Cover (page 1, full bleed) ---- */
+.pkg-cover { position: relative; height: 1050px; overflow: hidden; page-break-after: always; }
+.pkg-cover-logo { position: absolute; left: 72px; top: 64px; width: 672px; }
+.pkg-cover-for { position: absolute; left: 330px; top: 240px; width: 400px; border-left: 5px solid #b5d334; padding: 2px 0 2px 16px; }
+.pkg-cover-label { font-size: 11pt; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #3b665c; }
+.pkg-cover-name { font-size: 24pt; font-weight: 800; line-height: 1.1; margin-top: 2px; }
+.pkg-cover-date { font-size: 10pt; color: #4b5563; margin-top: 4px; }
+.pkg-cover-intro { font-size: 11pt; margin-top: 12px; line-height: 1.3; }
+.pkg-cover-msg { font-size: 11pt; margin-top: 10px; line-height: 1.3; font-weight: 600; color: #3b665c; }
+.pkg-cover-art { position: absolute; left: 0; top: 400px; width: 613px; }
+.pkg-cover-contact { position: absolute; left: 560px; top: 880px; width: 230px; border-left: 4px solid #b5d334; padding-left: 12px; font-size: 10.5pt; font-weight: 600; line-height: 1.3; }
+
+/* ---- Overview ---- */
+.pkg-overview { padding: 0 .6in; }
+
+/* ---- Lime bar with title; round icon sits over the bar's right end ---- */
+.pkg-barwrap { position: relative; height: 60px; margin: 0 0 2px; }
+.pkg-bar-title { position: absolute; left: 0; right: 40px; top: 11px; height: 34px; background: #b5d334; color: #111; font-size: 17pt; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 7px 14px 0; line-height: 1; }
+.pkg-noicon .pkg-bar-title { right: 0; }
+.pkg-bar-icon { position: absolute; right: 0; top: 0; width: 56px; height: 56px; }
+
+/* Add-on: outlined bar, not solid */
+.pkg-addon .pkg-bar-title { background: #fff; border: 2px solid #b5d334; color: #3b665c; }
+
+/* ---- Sections ---- */
+.pkg-section { width: 100%; border-collapse: collapse; page-break-inside: avoid; }
+.pkg-cell { padding: 10px .6in 4px; vertical-align: top; }
+.pkg-section tr { page-break-inside: avoid; }
+.pkg-newpage { page-break-before: always; }
+.pkg-group-head { font-size: 9.5pt; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #3b665c; border-bottom: 1px solid #3b665c; padding-bottom: 2px; margin: 4px 0 12px; }
+.pkg-group-sub { font-weight: 600; letter-spacing: 0; text-transform: none; color: #6b7280; font-size: 9pt; }
+.pkg-tag { display: inline-block; font-size: 8.5pt; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #3b665c; background: #eef5d6; padding: 2px 8px; margin: 0 0 4px; }
+.pkg-addon .pkg-tag { background: #fff; border: 1px solid #3b665c; }
+.pkg-what { font-size: 12.5pt; font-weight: 700; margin: 4px 0 3px; }
+.pkg-intro { line-height: 1.3; margin: 0 0 6px; }
+.pkg-extra { background: #eef5d6; border-left: 4px solid #b5d334; color: #24443c; font-weight: 700; padding: 4px 10px; margin: 2px 0 6px; line-height: 1.25; }
+.pkg-note { font-size: 9.5pt; color: #3b665c; line-height: 1.25; margin: 0 0 3px; }
+.pkg-note:before { content: "Note: "; font-weight: 700; }
+.pkg-kf { font-size: 11.5pt; font-weight: 700; margin: 6px 0 4px; padding-bottom: 2px; border-bottom: 2px solid #b5d334; }
+
+/* ---- Key Features: two columns ---- */
+.pkg-features { width: 100%; border-collapse: collapse; }
+.pkg-features td { width: 50%; vertical-align: top; padding: 0 12px 0 0; }
+.pkg-fgroup { margin: 0 0 6px; }
+.pkg-fhead { font-weight: 700; font-size: 10pt; margin: 2px 0 1px; }
+.pkg-features ul { margin: 0; padding: 0 0 0 14px; }
+.pkg-features li { margin: 0 0 1px; line-height: 1.2; font-size: 9.5pt; }
+
+/* ---- Tags: one per block, says which of the four it is ---- */
+.pkg-tag { font-size: 7.5pt; white-space: nowrap; margin: 0; }
+.pkg-tag-get { background: #3b665c; color: #fff; }
+.pkg-tag-inc { background: #eef5d6; color: #3b665c; border: 1px solid #b5d334; }
+.pkg-tag-sep { background: #f3f3f1; color: #374151; border: 1px solid #9ca3af; }
+.pkg-tag-addon { background: #fff; color: #3b665c; border: 1.5px dashed #8fb02a; }
+.pkg-works { background: #eef5d6; color: #24443c; font-size: 9pt; font-weight: 600; padding: 3px 8px; margin: 0 0 4px; line-height: 1.25; }
+
+/* ---- About Trash Flow (page 3): who we are + what is Trash Flow + included ---- */
+.pkg-about, .pkg-mods, .pkg-addons-list { padding: 0 .6in; }
+.pkg-abar { background: #b5d334; font-size: 15pt; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 7px 14px 4px; margin: 4px 0 8px; line-height: 1; }
+.pkg-abar-t { width: 100%; border-collapse: collapse; margin: 8px 0 6px; }
+.pkg-abar-t .pkg-abar { margin: 0; }
+.pkg-abar-icon { width: 44px; padding-left: 8px; vertical-align: middle; }
+.pkg-abar-icon img { width: 40px; height: 40px; }
+.pkg-about .pkg-intro { font-size: 9pt; line-height: 1.22; margin: 0 0 4px; }
+.pkg-about .pkg-features li { font-size: 8.5pt; line-height: 1.15; }
+.pkg-about .pkg-fgroup { margin: 0 0 4px; }
+.pkg-inc-wrap { width: 100%; border-collapse: collapse; page-break-inside: avoid; }
+.pkg-inc-wrap > tr > td, .pkg-inc-wrap > tbody > tr > td { padding: 0; }
+.pkg-about-feat { margin-top: 4px; }
+.pkg-inc-head { width: 100%; border-collapse: collapse; margin: 6px 0 6px; border-bottom: 1.5px solid #b5d334; }
+.pkg-inc-head td { font-size: 12.5pt; font-weight: 800; padding: 0 0 2px; }
+.pkg-inc-head td.pkg-inc-sub { text-align: right; font-size: 9pt; color: #3b665c; font-weight: 700; }
+.pkg-inc { width: 100%; border-collapse: collapse; }
+.pkg-inc td { vertical-align: top; padding: 0 4px; }
+.pkg-inc td:first-child { padding-left: 0; }
+.pkg-inc td:last-child { padding-right: 0; }
+.pkg-inc-box { border: 1px solid #c9dc8a; padding: 7px 9px 6px; }
+.pkg-inc-title { font-size: 12pt; font-weight: 800; margin: 4px 0 2px; }
+.pkg-inc ul { margin: 0; padding: 0 0 0 12px; }
+.pkg-inc li { font-size: 8.5pt; line-height: 1.2; margin: 0 0 1px; }
+.pkg-inc-extra { font-size: 8pt; color: #3b665c; margin-top: 3px; line-height: 1.2; }
+
+/* ---- Modules: natural height, never more than half a page, never split ---- */
+.pkg-mod { width: 100%; border-collapse: collapse; page-break-inside: avoid; margin: 0 0 14px; }
+.pkg-mod tr { page-break-inside: avoid; }
+.pkg-mod-cell { vertical-align: top; padding: 0; border: 2px solid #3b665c; }
+.pkg-mod-sep .pkg-mod-cell { border: 2px solid #9ca3af; }
+.pkg-mod-addon .pkg-mod-cell { border: 2px dashed #8fb02a; background: #fcfdf8; }
+.pkg-mbar { width: 100%; border-collapse: collapse; background: #b5d334; }
+.pkg-mod-sep .pkg-mbar { background: #e5e7eb; }
+.pkg-mod-addon .pkg-mbar { background: #fcfdf8; border-bottom: 1px solid #d9e7b0; }
+.pkg-mbar td { vertical-align: middle; padding: 6px 10px 4px; }
+.pkg-mbar-title { font-size: 15pt; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; line-height: 1; }
+.pkg-mod-addon .pkg-mbar-title { text-transform: none; letter-spacing: 0; color: #24443c; font-size: 17pt; }
+.pkg-mbar-tag { text-align: right; white-space: nowrap; }
+.pkg-mbar td.pkg-mbar-icon { width: 38px; padding: 3px 8px 3px 0; }
+.pkg-mbar-icon img { width: 36px; height: 36px; }
+.pkg-mbody { padding: 8px 12px 4px; }
+.pkg-mbody .pkg-intro { margin: 0 0 5px; }
+/* Long modules: smaller type so they still fit half a page */
+.pkg-d2 .pkg-intro { font-size: 9pt; line-height: 1.22; }
+.pkg-d2 .pkg-features li { font-size: 8.5pt; line-height: 1.15; }
+.pkg-d2 .pkg-fhead { font-size: 9pt; }
+.pkg-d3 .pkg-intro { font-size: 8.3pt; line-height: 1.18; }
+.pkg-d3 .pkg-features li { font-size: 7.8pt; line-height: 1.12; margin: 0; }
+.pkg-d3 .pkg-fhead { font-size: 8.5pt; }
+.pkg-d3 .pkg-works { font-size: 8pt; }
+
+/* ---- Suggested add-ons: own page, green header, dashed boxes ---- */
+.pkg-addons-head { width: 100%; border-collapse: collapse; background: #3b665c; color: #fff; margin: 0 0 14px; }
+.pkg-addons-head td { padding: 20px 0 16px .6in; vertical-align: bottom; }
+.pkg-addons-head td.pkg-addons-badge-td { width: 120px; padding: 20px .6in 16px 0; text-align: right; }
+.pkg-addons-for { font-size: 9pt; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #b5d334; }
+.pkg-addons-h { font-size: 24pt; font-weight: 800; line-height: 1.1; margin-top: 2px; }
+.pkg-addons-sub { font-size: 10pt; color: #dbe7e2; margin-top: 4px; line-height: 1.25; }
+.pkg-addons-badge { display: inline-block; background: #b5d334; color: #111; padding: 8px 12px; font-size: 9pt; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; text-align: center; line-height: 1.3; }
+
+/* ---- The quote sheet inside the package ---- */
+.pkg-quote { page-break-before: always; }
+.pkg-quote .tfqb-sheet.tq .tq-page { padding-top: 0; }
+
+.pkg-about-who { width: 100%; border-collapse: collapse; }
+.pkg-about-who td { width: 50%; vertical-align: top; padding: 0 10px 0 0; }
+.pkg-about-who td + td { padding: 0 0 0 10px; }
+/* TrashBilling.com: online-payment fees (moved here from the quote page) */
+.pkg-fees { width: 100%; border-collapse: collapse; margin: 6px 0 4px; border: 1px solid #c9d6a0; background: #f7faec; }
+.pkg-fees td { padding: 5px 10px; vertical-align: middle; }
+.pkg-fees-h { color: #3b665c; font-weight: 800; font-size: 9pt; text-transform: uppercase; letter-spacing: .3px; margin: 0 0 1px; }
+.pkg-fees-fine { font-size: 8.5pt; line-height: 1.25; color: #333; }
+.pkg-fees-rates { width: 34%; text-align: right; white-space: nowrap; font-size: 9pt; line-height: 1.45; }
+/* What you're getting: boxes sit right against each other (no gap, single border between) */
+/* Section headings (What you're getting, Payment processing, Worth adding next): same look as About Trash Flow */
+.pkg-shead { margin: 0 .6in 12px; padding: 0 0 6px; border-bottom: 3px solid #b5d334; }
+.pkg-shead-for { font-size: 9.5pt; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #3b665c; }
+.pkg-shead-h { font-size: 22pt; font-weight: 800; line-height: 1.1; color: #111; margin-top: 1px; }
+.pkg-shead-sub { font-size: 10pt; color: #4b5563; margin-top: 2px; line-height: 1.25; }
+.pkg-mod-pay .pkg-mod-cell { border: 2px solid #3b665c; }
+.pkg-mod-pay .pkg-what { margin-top: 0; }
+
+/* ---- Module sections: part of the page, not boxes on it (overrides the boxed look above) ---- */
+.pkg-mod, .pkg-mods .pkg-mod { margin: 0 0 18px; }
+.pkg-mod-cell, .pkg-mod-sep .pkg-mod-cell, .pkg-mod-pay .pkg-mod-cell, .pkg-mod-addon .pkg-mod-cell { border: 0; background: none; }
+.pkg-mbar, .pkg-mod-sep .pkg-mbar, .pkg-mod-addon .pkg-mbar { background: none; border-bottom: 3px solid #b5d334; }
+.pkg-mod-addon .pkg-mbar { border-bottom: 2px dashed #8fb02a; }
+.pkg-mbar td { padding: 0 0 5px; vertical-align: bottom; }
+.pkg-mbar-title, .pkg-mod-addon .pkg-mbar-title { font-size: 17pt; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #111; line-height: 1; }
+.pkg-mod-addon .pkg-mbar-title { color: #3b665c; }
+.pkg-mbar td.pkg-mbar-icon { width: 60px; padding: 0 0 5px 10px; text-align: right; }
+.pkg-mbar-icon img { width: 54px; height: 54px; }
+.pkg-mbody { padding: 8px 0 0; }
+/* Notes ("Works with…", "First 2 months included"): green text, no fill */
+.pkg-works { background: none; color: #3b665c; font-weight: 700; padding: 0 0 0 9px; border-left: 3px solid #b5d334; margin: 0 0 5px; }
+
+/* ---- Round 5: titles with no rule under them, bigger icons; About page titles match ---- */
+.pkg-mbar, .pkg-mod-sep .pkg-mbar, .pkg-mod-addon .pkg-mbar { border-bottom: 0; }
+.pkg-mbar td { padding: 0 0 2px; vertical-align: middle; }
+.pkg-mbar td.pkg-mbar-icon { width: 84px; padding: 0 0 2px 10px; }
+.pkg-mbar-icon img { width: 80px; height: 80px; }
+.pkg-mbody { padding: 4px 0 0; }
+.pkg-abar { background: none; font-size: 17pt; letter-spacing: 1.5px; padding: 0; margin: 10px 0 6px; color: #111; }
+.pkg-abar-t { margin: 10px 0 4px; }
+.pkg-abar-t .pkg-abar { vertical-align: middle; }
+.pkg-abar-icon { width: 84px; padding-left: 10px; text-align: right; }
+.pkg-abar-icon img { width: 80px; height: 80px; }
+
+/* ---- Round 8 ---- */
+.pkg-points { margin: 2px 0 6px; padding: 0 0 0 14px; }
+.pkg-points li { margin: 0 0 3px; line-height: 1.25; }
+.pkg-about .pkg-points li { font-size: 9pt; }
+.pkg-shead-t { width: 100%; border-collapse: collapse; }
+.pkg-shead-t td { padding: 0; vertical-align: middle; }
+.pkg-shead-t td.pkg-shead-h { font-size: 22pt; font-weight: 800; line-height: 1.1; color: #111; }
+.pkg-shead-badge { text-align: right; white-space: nowrap; width: 200px; }
+.pkg-badge { display: inline-block; font-size: 8.5pt; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; }
+.pkg-badge-in { background: #3b665c; color: #fff; }
+.pkg-badge-opt { background: #fff; color: #3b665c; border: 1.5px dashed #8fb02a; }
+.pkg-badge-pay { background: #f3f3f1; color: #374151; border: 1px solid #9ca3af; }
+/* fees: a clean table, not a tinted box */
+.pkg-fees { border: 0; background: none; margin: 8px 0 4px; }
+.pkg-fees-h { color: #3b665c; font-weight: 800; font-size: 9.5pt; text-transform: uppercase; letter-spacing: .4px; margin: 0 0 3px; }
+.pkg-fees-t { width: 60%; border-collapse: collapse; }
+.pkg-fees-t th { text-align: left; font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #6b7280; padding: 2px 0 3px; border-bottom: 1.5px solid #111; }
+.pkg-fees-t td { font-size: 9.5pt; padding: 3px 0; border-bottom: 1px solid #e5e7eb; }
+.pkg-fees-t .pkg-num { text-align: right; }
+.pkg-fees-fine { font-size: 8.5pt; color: #4b5563; margin-top: 4px; line-height: 1.25; }
+.pkg-features li strong { font-weight: 700; }
+
+/* Who we are: its own panel at the bottom of the About page */
+.pkg-who-box { margin: 16px 0 0; padding: 12px 16px 8px; background: #f4f7ea; border-top: 4px solid #b5d334; page-break-inside: avoid; }
+.pkg-who-box .pkg-abar { margin-top: 0; }
+
+/* About page v3: one heading style, one grid, same rhythm in every section */
+.pkg-about3 .pkg-abar { font-size: 15pt; margin: 16px 0 5px; }
+.pkg-about3 > .pkg-abar:first-child { margin-top: 6px; }
+.pkg-about3 .pkg-intro { font-size: 10pt; line-height: 1.22; margin: 0 0 6px; }
+.pkg-about3 .pkg-features td, .pkg-grid td { width: 50%; vertical-align: top; padding: 0 18px 0 0; }
+.pkg-grid { width: 100%; border-collapse: collapse; }
+.pkg-about3 .pkg-fhead { font-size: 10.5pt; font-weight: 800; margin: 2px 0 1px; }
+.pkg-about3 .pkg-fgroup { margin: 0 0 6px; }
+.pkg-about3 .pkg-features li, .pkg-list li { font-size: 9.5pt; line-height: 1.15; margin: 0 0 1px; }
+.pkg-list { margin: 0; padding: 0 0 0 14px; }
+.pkg-about3 .pkg-works { margin-top: 6px; font-weight: 600; }
+.pkg-keep { page-break-inside: avoid; }
+.pkg-about3 .pkg-who-box { margin-top: 18px; padding: 2px 16px 8px; }
+.pkg-about3 .pkg-who-box .pkg-abar { margin-top: 10px; }
+.pkg-about3 .pkg-closing { font-size: 10pt; font-style: italic; color: #3b665c; margin: 6px 0 0; }
+.pkg-about3 .pkg-inc-list li { margin-bottom: 3px; }
+.pkg em, .pkg-about3 .pkg-closing { font-style: normal; }
+.pkg em .pkg-slant, .pkg-closing .pkg-slant { display: inline-block; transform: skewX(-10deg); }

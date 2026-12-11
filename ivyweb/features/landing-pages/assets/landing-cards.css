@@ -1,0 +1,107 @@
+.card { border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); margin: 1em 0; padding: 1em; background-color: #fff; }
+.card-header { border-bottom: 1px solid #eee; margin-bottom: 1em; padding-bottom: 0.5em; }
+.card ul { list-style: none; padding: 0; margin: 0; }
+.card li { padding: 0.1em 0; }
+.hidden-item { display: none; }
+.show-more-button { background-color: #0073aa; color: #fff; border: none; padding: 0.5em 1em; border-radius: 4px; cursor: pointer; margin-top: 1em; }
+.show-more-button:hover { background-color: #005177; }
+.external-link-icon { color: #cc3333; }
+.youtube-link-icon { color: #ff0000; }
+/* ============================================================
+   CARD GRID & STANDARD CARD RESTORATION
+   ============================================================ */
+
+/* 1. Restore the Grid Layout for pages using .card-grid */
+.card-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important;
+    gap: 20px !important;
+    padding: 20px 0 !important;
+    align-items: start !important;
+}
+
+/* 2. Standard Card Reset (Ensures they don't inherit Dashboard absolute styles) */
+.card-grid .card, 
+.card {
+    position: relative !important; /* Resets from absolute if inherited */
+    display: flex !important;
+    flex-direction: column !important;
+    background-color: #fff !important;
+    border: 1px solid #ddd !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+    margin: 1em 0 !important;
+    padding: 1em !important;
+    height: auto !important;
+}
+
+/* 3. Header Fix (Ensures the title stays at the top of the content) */
+.card-header {
+    border-bottom: 1px solid #eee !important;
+    margin-bottom: 1em !important;
+    padding-bottom: 0.5em !important;
+    position: static !important; /* Stops it from pinning to the top like the dashboard */
+    background: transparent !important;
+    color: #333 !important;
+    width: auto !important;
+    text-align: left !important;
+}
+
+/* 4. Content Formatting */
+.card ul { 
+    list-style: none !important; 
+    padding: 0 !important; 
+    margin: 0 !important; 
+}
+
+.card li { 
+    padding: 0.1em 0 !important; 
+    border-bottom: none !important; /* Ensures dashboard line-styling doesn't bleed in */
+}
+
+.card a {
+    color: #0073aa !important;
+    text-decoration: none !important;
+}
+
+.card a:hover {
+    text-decoration: underline !important;
+}
+/* ============================================================
+   REFINED ICON LOGIC (The "Except" Method)
+   ============================================================ */
+
+/* 1. THE GENERAL RULE: Add chain to external links EXCEPT YouTube or PDFs */
+.card a[href^="http"]:not([href*="ivycomputer.com"]):not([href*="youtube.com"]):not([href*="youtu.be"]):not([href$=".pdf"])::before,
+.card-grid .card a[href^="http"]:not([href*="ivycomputer.com"]):not([href*="youtube.com"]):not([href*="youtu.be"]):not([href$=".pdf"])::before,
+.external-link-icon::before {
+    content: "🔗" !important;
+    color: #cc3333 !important;
+    margin-right: 8px !important;
+    display: inline-block !important;
+    text-decoration: none !important;
+}
+
+/* 2. THE YOUTUBE RULE: Target YouTube exclusively */
+.card a[href*="youtube.com"]::before,
+.card a[href*="youtu.be"]::before,
+.card-grid .card a[href*="youtube.com"]::before,
+.card-grid .card a[href*="youtu.be"]::before,
+.youtube-link-icon::before {
+    content: "▶" !important;
+    color: #ff0000 !important;
+    font-weight: bold !important;
+    margin-right: 8px !important;
+    display: inline-block !important;
+    text-decoration: none !important;
+}
+
+/* 3. THE DOCUMENT RULE: Target PDFs exclusively */
+.card a[href$=".pdf"]::before,
+.card-grid .card a[href$=".pdf"]::before {
+    content: "📄" !important;
+    color: #666 !important;
+    margin-right: 8px !important;
+    display: inline-block !important;
+    text-decoration: none !important;
+}

@@ -1,0 +1,158 @@
+/* Trash Flow Quote Builder -- admin layout */
+/* Form fills the top of the screen in 4 columns; quote preview sits below it. */
+.tfqb-builder { margin-top: 12px; container-type: inline-size; }
+.tfqb-top {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr 1.1fr 1fr;
+  gap: 12px;
+  align-items: stretch;
+}
+.tfqb-top .tfqb-card { margin-bottom: 0; padding: 12px 14px; min-width: 0; }
+@container (max-width: 1000px) { .tfqb-top { grid-template-columns: 1fr 1fr; } }
+@container (max-width: 560px)  { .tfqb-top { grid-template-columns: 1fr; } }
+.tfqb-card {
+  background: #fff;
+  border: 1px solid #dcdcde;
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+.tfqb-card h2 { margin: 0 0 8px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: #50575e; }
+.tfqb-form label { display: block; font-weight: 600; margin-bottom: 7px; }
+.tfqb-form input[type="text"],
+.tfqb-form input[type="number"]:not(.tfqb-qty),
+.tfqb-form textarea { display: block; width: 100%; margin-top: 4px; font-weight: 400; }
+.tfqb-req { color: #b32d2e; }
+.tfqb-help { margin: 4px 0 0; font-size: 12px; color: #646970; }
+.tfqb-inline { display: flex; gap: 12px; }
+.tfqb-inline label { flex: 1; }
+.tfqb-type { display: flex; gap: 18px; margin: 4px 0 8px; }
+.tfqb-type label { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.tfqb-preview-col { margin-top: 16px; max-width: 900px; }
+.tfqb-preview-head { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.tfqb-search { margin: 12px 0; display: flex; gap: 6px; }
+.tfqb-search input { width: 280px; }
+.tfqb-list .num { text-align: right; white-space: nowrap; }
+.tfqb-row-actions { white-space: nowrap; }
+.tfqb-status { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #f0f0f1; }
+.tfqb-status-active { background: #ecfdf5; color: #047857; }
+.tfqb-status-superseded, .tfqb-status-expired { background: #fef2f2; color: #b91c1c; }
+.tfqb-view-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 16px; }
+.tfqb-inline-form { display: inline; margin: 0 8px; }
+.tfqb-view-sheet { max-width: 900px; }
+.tfqb-muted { color: #64748b; position: relative; z-index: 2; }
+.tfqb-sheet h2.tfqb-biz { padding: 0; }
+@media print {
+  #adminmenumain, #wpadminbar, .tfqb-view-actions, .wp-heading-inline, .notice, #wpfooter { display: none !important; }
+  #wpcontent { margin: 0 !important; padding: 0 !important; }
+}
+
+/* Module groups + quantity steppers */
+.tfqb-stepper { display: inline-flex; align-items: stretch; }
+.tfqb-stepper .tfqb-qty { width: 48px !important; text-align: center !important; margin: 0; border-radius: 0; -moz-appearance: textfield; appearance: textfield; }
+.tfqb-stepper .tfqb-qty::-webkit-outer-spin-button,
+.tfqb-stepper .tfqb-qty::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.tfqb-step { width: 26px; padding: 0; border: 1px solid #8c8f94; background: #f6f7f7; color: #1d2327; font-size: 15px; line-height: 1; cursor: pointer; }
+.tfqb-step:hover { background: #f0f0f1; }
+.tfqb-step[data-step="-1"] { border-right: 0; border-radius: 4px 0 0 4px; }
+.tfqb-step[data-step="1"] { border-left: 0; border-radius: 0 4px 4px 0; }
+.tfqb-card h2 + .tfqb-mod { margin-top: 0; }
+.tfqb-mod + h2 { margin-top: 12px; }
+
+/* Module rows: checkbox (or -/+ qty), name, small grey list price */
+.tfqb-form label.tfqb-mod, .tfqb-mod { display: flex; align-items: center; gap: 8px; margin: 0; padding: 4px 0; font-weight: 400; cursor: default; }
+.tfqb-form label.tfqb-mod { cursor: pointer; }
+.tfqb-mod input[type="checkbox"] { margin: 0; flex: none; }
+.tfqb-mod-name { flex: 1; min-width: 0; line-height: 1.25; }
+.tfqb-price { flex: none; font-size: 11px; color: #8c8f94; white-space: nowrap; }
+.tfqb-stepper .tfqb-qty { height: 26px; padding: 0 2px !important; }
+
+/* Pricing column */
+.tfqb-pricing .tfqb-type { margin: 6px 0; }
+.tfqb-valid-text { margin-top: 6px; }
+/* "Quote valid [90] days": the number is an inline box at the same size as the text */
+.tfqb-form .tfqb-valid-text input.tfqb-valid-days {
+  display: inline-block; width: 3.4em; height: auto; margin: 0 2px; padding: 0 2px !important;
+  font-size: inherit; line-height: inherit; text-align: center; vertical-align: baseline;
+  border: 1px solid #c3c4c7; border-radius: 3px !important; background: #fff; color: inherit;
+}
+.tfqb-generate { margin: 14px 0 0; }
+.tfqb-generate .tfqb-btn { width: 100%; text-align: center; }
+.tfqb-builder .tfqb-form label.tfqb-send-hl { display: flex; align-items: center; gap: 6px; margin: 4px 0 6px; font-weight: 400; font-size: 13px; }
+.tfqb-send-hl .tfqb-help { display: inline; margin: 0 0 0 2px; }
+.tfqb-builder [hidden] { display: none !important; }
+.tfqb-stepper .tfqb-qty { border-radius: 0 !important; }
+
+/* Free months box on service rows */
+.tfqb-free { display: inline-flex; align-items: center; gap: 3px; flex: none; font-size: 11px; color: #8c8f94; white-space: nowrap; }
+.tfqb-form .tfqb-free input[type="number"] { display: inline-block; width: 2.6em !important; margin: 0; padding: 0 2px !important; font-size: 11px; line-height: 1.6; text-align: center; border: 1px solid #c3c4c7; border-radius: 3px !important; background: #fff; }
+.tfqb-free input::-webkit-outer-spin-button, .tfqb-free input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.tfqb-free input { -moz-appearance: textfield; appearance: textfield; }
+.tfqb-preview-col { max-width: 816px; }
+
+/* Hold List ID + "Load from Hold List" at the top of the Customer card */
+.tfqb-hl-row { display: flex; align-items: flex-end; gap: 8px; }
+.tfqb-hl-row label { flex: 1; min-width: 0; margin-bottom: 0; }
+.tfqb-builder .tfqb-form .tfqb-hl-row .tfqb-btn { flex: none; min-height: 0; height: auto; padding: 5px 10px; font-size: 12px; line-height: 1.6; white-space: nowrap; }
+.tfqb-hl-msg { min-height: 0; margin: 3px 0 6px; }
+.tfqb-hl-msg:empty { margin: 0 0 7px; }
+/* Street / City / State / ZIP */
+.tfqb-addr-row { display: flex; gap: 8px; }
+.tfqb-addr-row label { margin-bottom: 0; min-width: 0; }
+.tfqb-addr-city { flex: 1; }
+.tfqb-addr-state { flex: 0 0 52px; }
+.tfqb-addr-zip { flex: 0 0 84px; }
+.tfqb-zip-note { font-size: 11.5px; color: #646970; margin: 2px 0 7px; min-height: 0; }
+.tfqb-zip-note:empty { margin: 0 0 7px; }
+.tfqb-zip-note.is-error { color: #b32d2e; }
+.tfqb-hl-msg { font-size: 12px; color: #2e7d32; }
+.tfqb-hl-msg.is-error { color: #b32d2e; }
+.tfqb-builder .tfqb-form #tfqb-contact-pick { display: block; width: 100%; max-width: none; margin-top: 4px; padding: 6px 8px; font: inherit; font-weight: 400; border: 1px solid #cbd5e1; border-radius: 6px; background-color: #fff; }
+.tfqb-builder .tfqb-form #tfqb-contact-pick[hidden] { display: none !important; }
+
+/* "Free months included": small inset box at the bottom of the Services card */
+.tfqb-services-card { display: flex; flex-direction: column; }
+.tfqb-services-card > :nth-last-child(2) { margin-bottom: 8px; }
+.tfqb-free-box { margin-top: auto; padding: 4px 8px 5px; background: #f6f9ee; border: 1px solid #c5d89a; border-radius: 6px; }
+.tfqb-free-box .tfqb-free-head { margin: 0 0 2px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: #50575e; }
+.tfqb-free-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 12px; }
+.tfqb-builder .tfqb-form label.tfqb-free-row { display: flex; align-items: center; gap: 5px; margin: 0; padding: 0; font-size: 12px; font-weight: 400; white-space: nowrap; }
+.tfqb-free-row .tfqb-mod-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tfqb-builder .tfqb-form .tfqb-free-row input[type="number"] { display: inline-block; flex: none; width: 2.6em !important; min-height: 0; height: 20px; margin: 0; padding: 0 2px !important; font-size: 12px; text-align: center; border-radius: 3px; }
+.tfqb-builder .tfqb-form label.tfqb-free-support { grid-column: 1 / -1; }
+.tfqb-builder .tfqb-form label.tfqb-free-support[hidden] { display: none !important; }
+.tfqb-builder .tfqb-form label.tfqb-free-support .tfqb-mod-name { flex: none; width: calc(50% - 6px - 2.6em - 5px); }
+/* Scale Houses + Scale Interface side by side under Tip Ticket */
+.tfqb-scales { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.tfqb-scales .tfqb-mod { flex-wrap: nowrap; }
+.tfqb-scales .tfqb-price { display: none; }
+.tfqb-scales .tfqb-mod-name { font-size: 12px; line-height: 1.2; }
+.tfqb-builder .tfqb-scales .tfqb-stepper .tfqb-qty { width: 2.6em !important; }
+.tfqb-free-unit { font-size: 11px; color: #646970; }
+
+/* "Quote text & terms" (per-quote, collapsed by default) */
+.tfqb-sheet-text { margin: 12px 0 0; padding: 10px 14px; }
+.tfqb-sheet-text > summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+.tfqb-sheet-text[open] > summary { margin-bottom: 10px; }
+.tfqb-sheet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+@container (max-width: 760px) { .tfqb-sheet-grid { grid-template-columns: 1fr; } }
+.tfqb-sheet-text label .tfqb-help { display: inline; font-weight: 400; }
+.tfqb-my-text { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; padding-top: 10px; border-top: 1px solid #e5e7eb; }
+.tfqb-builder .tfqb-form .tfqb-my-text .tfqb-btn { min-height: 0; height: auto; padding: 4px 12px; font-size: 12px; line-height: 1.6; }
+.tfqb-my-text .button-link { font-size: 12px; }
+.tfqb-builder .tfqb-my-text [hidden] { display: none !important; }
+.tfqb-form input.tfqb-short { max-width: 90px !important; }
+/* Narrow columns: let the free-months box drop under the name instead of overlapping it */
+.tfqb-mod { flex-wrap: wrap; row-gap: 2px; }
+.tfqb-mod .tfqb-free { margin-left: auto; }
+
+/* "Already owns (add-on quote)" -- collapsed under the four columns */
+.tfqb-owned-card { margin: 12px 0 0; padding: 10px 14px; }
+.tfqb-owned-card > summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+.tfqb-owned-card > summary .tfqb-help { display: inline; font-weight: 400; }
+.tfqb-owned-card[open] > summary { margin-bottom: 10px; }
+.tfqb-owned-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 18px; }
+.tfqb-builder .tfqb-form label.tfqb-owned-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; font-size: 12px; font-weight: 400; }
+.tfqb-builder .tfqb-form .tfqb-owned-row input[type="number"] { display: inline-block; flex: none; width: 3.4em !important; height: 22px; min-height: 0; margin: 0; padding: 0 2px !important; font-size: 12px; text-align: center; border-radius: 3px; }
+.tfqb-builder .tfqb-form label.tfqb-owned-check { justify-content: flex-start; }
+.tfqb-owned-card > .tfqb-help { margin-top: 8px; }

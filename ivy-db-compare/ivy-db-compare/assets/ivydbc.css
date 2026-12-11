@@ -1,0 +1,68 @@
+/* Ivy DB Compare - front-end styles (scoped to .ivydbc so the theme isn't affected) */
+.ivydbc { --ivydbc-accent: #2271b1; --ivydbc-border: #d0d5dd; font-size: 15px; line-height: 1.5; color: #1d2327; background: #f6f7f7; padding: 20px 24px 24px; border-radius: 10px; text-align: left; }
+.ivydbc p, .ivydbc label, .ivydbc span, .ivydbc strong, .ivydbc h3, .ivydbc legend { color: inherit; }
+.ivydbc p { margin: 0 0 8px; }
+.ivydbc *, .ivydbc *::before, .ivydbc *::after { box-sizing: border-box; }
+.ivydbc .ivydbc-intro, .ivydbc .ivydbc-hint { color: #50575e; }
+.ivydbc .ivydbc-hint { font-size: 14px; margin-left: 8px; }
+.ivydbc .ivydbc-msg { padding: 12px 16px; border: 1px solid var(--ivydbc-border); border-radius: 6px; background: #f6f7f7; }
+
+.ivydbc .ivydbc-conns { display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0; }
+.ivydbc .ivydbc-conn { flex: 1 1 320px; margin: 0; min-width: 0; background: #fff; border: 1px solid var(--ivydbc-border); border-radius: 8px; padding: 12px 16px 14px; }
+.ivydbc .ivydbc-conn legend { float: none; width: auto; margin: 0; padding: 0 6px; border: 0; font-size: 15px; font-weight: 600; line-height: 1.4; color: #1d2327; background: #fff; }
+.ivydbc .ivydbc-conn label { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; font-weight: normal; }
+.ivydbc .ivydbc-conn label span { flex: 0 0 80px; }
+.ivydbc .ivydbc-conn input { flex: 1; min-width: 0; height: 36px; padding: 4px 10px; margin: 0; border: 1px solid #8c8f94; border-radius: 4px; font-size: 15px; background: #fff; color: inherit; }
+.ivydbc .ivydbc-conn input:focus { outline: 2px solid var(--ivydbc-accent); outline-offset: 0; border-color: var(--ivydbc-accent); }
+
+.ivydbc .ivydbc-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.ivydbc .ivydbc-check { display: inline-flex; align-items: center; gap: 6px; font-weight: normal; cursor: pointer; }
+.ivydbc .ivydbc-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border: 1px solid var(--ivydbc-accent); border-radius: 6px; background: #fff; color: var(--ivydbc-accent); font-size: 15px; font-weight: 500; line-height: 1; cursor: pointer; text-transform: none; letter-spacing: 0; box-shadow: none; }
+.ivydbc .ivydbc-btn:hover:not(:disabled) { background: #f0f6fc; }
+.ivydbc .ivydbc-btn-primary { background: var(--ivydbc-accent); color: #fff; }
+.ivydbc .ivydbc-btn-primary:hover:not(:disabled) { background: #135e96; }
+.ivydbc .ivydbc-btn:disabled { opacity: .5; cursor: default; }
+.ivydbc .ivydbc-btn:focus-visible, .ivydbc .ivydbc-tabbtn:focus-visible { outline: 2px solid var(--ivydbc-accent); outline-offset: 2px; }
+
+.ivydbc .ivydbc-status { margin: 8px 0; font-weight: 500; min-height: 1.5em; }
+.ivydbc .ivydbc-status.is-error, .ivydbc .ivydbc-error { color: #b32d2e; }
+.ivydbc .ivydbc-status.is-done { color: #00712e; }
+.ivydbc progress { width: 100%; max-width: 600px; height: 10px; }
+
+.ivydbc .ivydbc-tabs { display: flex; gap: 4px; margin-top: 16px; border-bottom: 1px solid var(--ivydbc-border); }
+.ivydbc .ivydbc-tabbtn { padding: 8px 18px; margin: 0 0 -1px; border: 1px solid transparent; border-radius: 6px 6px 0 0; background: none; color: #50575e; font-size: 15px; font-weight: 500; cursor: pointer; text-transform: none; box-shadow: none; }
+.ivydbc .ivydbc-tabbtn.is-active { background: #fff; color: #1d2327; border-color: var(--ivydbc-border); border-bottom-color: #fff; }
+.ivydbc .ivydbc-tabbtn:hover { background: #fff; color: #1d2327; }
+.ivydbc .ivydbc-tab { padding-top: 12px; }
+
+.ivydbc .ivydbc-scroll { overflow: auto; max-height: 600px; border: 1px solid var(--ivydbc-border); border-radius: 6px; }
+.ivydbc .ivydbc-table { width: 100%; margin: 0; border-collapse: collapse; font-size: 14px; background: #fff; }
+.ivydbc .ivydbc-table th { position: sticky; top: 0; z-index: 1; background: #eef0f2; color: #1d2327; text-align: left; font-weight: 600; }
+.ivydbc .ivydbc-table th, .ivydbc .ivydbc-table td { color: #1d2327; padding: 7px 10px; border: 0; border-bottom: 1px solid #e5e7eb; vertical-align: top; word-break: break-word; }
+.ivydbc #ivydbc-rows .ivydbc-table { white-space: nowrap; }
+.ivydbc .ivydbc-table tr.is-diff td, .ivydbc .ivydbc-table tr.is-side-a td { background: #fcf0f1; }
+.ivydbc .ivydbc-table tr.is-warn td { background: #fcf9e8; }
+.ivydbc .ivydbc-table tr.is-same td { background: #edfaef; }
+.ivydbc .ivydbc-table tr.is-side-b td { background: #f0f6fc; }
+.ivydbc .ivydbc-table tr.is-clickable { cursor: pointer; }
+.ivydbc .ivydbc-table tr.is-clickable:hover td, .ivydbc .ivydbc-table tr.is-clickable:focus td { background: #f8d7da; }
+.ivydbc .ivydbc-table td.ivydbc-null { color: #646970; font-style: italic; }
+.ivydbc #ivydbc-rows { margin-top: 24px; }
+.ivydbc #ivydbc-rows h3 { margin: 0 0 4px; }
+
+/* v1.2: banner, toolbar, copy planning */
+.ivydbc .ivydbc-banner { margin: 12px 0 4px; padding: 12px 16px; border-radius: 6px; border: 1px solid; line-height: 1.5; }
+.ivydbc .ivydbc-banner.is-error { background: #fcf0f1; border-color: #e65054; color: #8a1f22; }
+.ivydbc .ivydbc-banner.is-warn { background: #fcf9e8; border-color: #dba617; color: #614a03; }
+.ivydbc .ivydbc-toolbar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
+.ivydbc .ivydbc-toolbar > label:first-child { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+.ivydbc select { height: 40px; padding: 0 32px 0 10px; border: 1px solid #8c8f94; border-radius: 4px; font-size: 15px; background-color: #fff; color: #1d2327; }
+.ivydbc .ivydbc-link { padding: 0; margin: 0; border: 0; background: none; color: var(--ivydbc-accent); font: inherit; text-decoration: underline; cursor: pointer; text-align: left; box-shadow: none; text-transform: none; }
+.ivydbc .ivydbc-link:hover { color: #135e96; background: none; }
+.ivydbc .ivydbc-table td.ivydbc-cb { width: 36px; text-align: center; }
+.ivydbc .ivydbc-table tr.is-copy td { background: #fcf9e8; }
+.ivydbc .ivydbc-table tr.is-separate td, .ivydbc .ivydbc-table tr.is-error td { background: #fcf0f1; }
+.ivydbc .ivydbc-table tr.is-note td { background: #fff; }
+.ivydbc .ivydbc-table tr.is-skip td { background: #f6f7f7; color: #646970; }
+.ivydbc .ivydbc-banner.is-ok { background: #edfaef; border-color: #68de7c; color: #00450c; }
+.ivydbc .is-separate .ivydbc-tab[data-tab="data"], .ivydbc .is-separate .ivydbc-tabbtn[data-tab="data"] { display: none !important; }

@@ -1,0 +1,654 @@
+/* Main container for the calendar */
+.mrb-calendar-container {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* --- COMPACT HEADER --- */
+.mrb-compact-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    gap: 20px;
+}
+
+.mrb-header-left, .mrb-header-right { flex: 1; }
+.mrb-header-center { flex: 1.5; text-align: center; }
+
+.mrb-header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.mrb-navigation {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 5px; 
+}
+
+.mrb-navigation a {
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.mrb-navigation a:hover { background-color: #f0f0f0; }
+
+.mrb-calendar-container .mrb-view-toggle {
+    display: flex !important;
+    border: 1px solid #005177 !important; 
+    border-radius: 4px !important;
+    overflow: hidden !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+.mrb-calendar-container .mrb-view-toggle a.mrb-view-button {
+    text-decoration: none !important; 
+    color: #555 !important;
+    padding: 8px 15px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    background-color: #f9f9f9 !important;
+    border-right: 1px solid #005177 !important; 
+    line-height: 1 !important;
+}
+
+.mrb-calendar-container .mrb-view-toggle a.mrb-view-button.active {
+    background-color: #0073aa !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+}
+
+.mrb-room-selector-container {
+    padding: 10px 15px;
+    border-radius: 6px;
+}
+
+#mrb-room-selector {
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 16px;
+    width: 250px;
+}
+
+/* --- CALENDAR GRID BASE --- */
+.mrb-calendar-grid {
+    border: 1px solid #e5e5e5;
+    border-collapse: collapse;
+    position: relative;
+    width: 100% !important;
+}
+
+.mrb-calendar-grid > div {
+    padding: 10px;
+    border: 1px solid #e5e5e5;
+    box-sizing: border-box;
+}
+
+.mrb-grid-header, .mrb-day-header {
+    background-color: #f8f8f8;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* --- HOLIDAY & CLOSED STYLES --- */
+.mrb-closed-slot, .mrb-weekend-day, .mrb-holiday-day {
+    background-color: #f2f2f2 !important;
+    cursor: not-allowed !important;
+    pointer-events: none;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: center !important;
+    text-decoration: none !important;
+}
+
+.mrb-holiday-text {
+    width: 100%;
+    text-align: center !important;
+    display: block !important;
+    color: #a00000 !important;
+    font-weight: 700 !important;
+    padding-top: 5px;
+    font-size: 14px;
+}
+
+/* --- RECURRENCE COLORS --- */
+.non-recurring-reservation { background-color: #e1f5fe !important; border-left: 4px solid #03a9f4 !important; color: #333 !important; }
+.weekly-reservation { background-color: #ffc0cb !important; border-left: 4px solid #ff69b4 !important; color: #333 !important; }
+.biweekly-reservation { background-color: #fffacd !important; border-left: 4px solid #ffd700 !important; color: #333 !important; }
+.monthly-reservation { background-color: #ccffcc !important; border-left: 4px solid #2e8b57 !important; color: #333 !important; }
+
+.mrb-legend-item {
+    display: inline-block;
+    padding: 4px 8px;
+    margin-left: 5px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #333;
+}
+
+/* --- ROOM COLORS --- */
+.mrb-room-available { 
+    font-size: 11px; padding: 4px 6px; margin-bottom: 2px; font-weight: 600;
+    border: 1px solid rgba(0,0,0,0.2); border-radius: 4px; text-align: center;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+}
+
+.mrb-room-1 { background-color: #ffd180 !important; } 
+.mrb-room-2 { background-color: #b9f6ca !important; }
+.mrb-room-3 { background-color: #84ffff !important; } 
+.mrb-room-4 { background-color: #ff80ab !important; }
+.mrb-room-6 { background-color: #b39ddb !important; }
+.mrb-room-7 { background-color: #cfd8dc !important; }
+.mrb-room-19 { background-color: #c5e1a5 !important; }
+
+/* --- ATTENDEE HOVER TOOLTIP --- */
+[data-attendees] {
+    position: relative;
+}
+
+[data-attendees]:hover::after {
+    content: "Attendees: " attr(data-attendees);
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.4;
+    width: 200px;
+    white-space: normal;
+    z-index: 99999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    pointer-events: none;
+    text-align: left;
+}
+
+[data-attendees]:hover::before {
+    content: "";
+    position: absolute;
+    bottom: 115%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: #000 transparent transparent transparent;
+    z-index: 99999;
+}
+
+/* --- MODALS & FORMS --- */
+.mrb-modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 10000;
+}
+.mrb-modal-overlay.open { display: flex; }
+
+.mrb-modal-content {
+    background: #fff; padding: 12px 18px !important; border-radius: 8px;
+    width: 90%; max-width: 500px !important; position: relative;
+}
+
+.mrb-modal-content h3 { margin: 0 0 10px 0 !important; font-size: 20px !important; }
+
+.mrb-modal-close-button {
+    position: absolute !important; top: 5px; right: 10px;
+    font-size: 28px !important; font-weight: bold !important; z-index: 99999 !important;
+    color: #333 !important; line-height: 1 !important; cursor: pointer !important;
+}
+
+.mrb-modal-close-button:hover { color: #dc3545 !important; }
+
+.mrb-form-group { margin-bottom: 6px !important; }
+.mrb-form-group label { display: block; font-weight: 600; margin-bottom: 2px !important; }
+.mrb-form-group input[type="text"], 
+.mrb-form-group input[type="number"], 
+.mrb-form-group input[type="date"], 
+.mrb-form-group select { 
+    width: 100%; padding: 6px 8px !important; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; 
+}
+
+.mrb-submit-button { background: #3a4d59; color: #fff; border: none; padding: 10px 12px !important; border-radius: 4px; flex: 2; font-weight: 600; cursor: pointer; }
+.mrb-delete-button { background: #dc3545; color: #fff; border: none; padding: 10px 12px !important; border-radius: 4px; flex: 1; font-weight: 600; cursor: pointer; }
+
+/* --- SEARCH BAR STYLING --- */
+.mrb-search-input {
+    width: 100% !important;
+    padding: 6px 10px !important;
+    margin-bottom: 8px !important;
+    font-size: 13px !important;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box !important;
+}
+
+/* --- ATTENDEE LIST SCROLLBOX --- */
+.mrb-calendar-container .mrb-attendee-list {
+    height: 150px !important; 
+    max-height: 150px !important;
+    overflow-y: auto !important; 
+    border: 1px solid #ddd !important; 
+    padding: 10px !important; 
+    background: #ffffff !important;
+    display: block !important;
+}
+
+.mrb-calendar-container .mrb-attendee-list label {
+    display: flex !important;
+    width: 100% !important;
+    align-items: center !important;
+    margin-bottom: 5px !important;
+    padding: 2px 0 !important;
+    float: none !important;
+}
+
+/* --- MONTHLY EVENT TEXT --- */
+.mrb-monthly-day .mrb-monthly-event {
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    padding: 2px 4px !important;
+    font-weight: 500;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    text-decoration: none !important;
+}
+
+/* --- MEDIA QUERIES --- */
+@media (max-width: 768px) {
+    .mrb-compact-header { flex-direction: column; align-items: center; }
+    .mrb-header-left, .mrb-header-right { width: 100%; align-items: center; }
+    #mrb-room-selector { width: 100%; }
+}
+
+/* --- DASHBOARD STYLES --- */
+.mrb-dashboard-container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #e5e5e5;
+    margin-bottom: 20px;
+}
+
+.mrb-dashboard-table td {
+    font-size: 14px;
+    color: #444;
+}
+
+.mrb-dashboard-table tr:hover {
+    background-color: #fcfcfc;
+}
+
+/* --- DARK MODE OVERRIDES FOR NEVE --- */
+[data-neve-theme="dark"], .nv-dark-mode {
+    --mrb-dark-bg: #262626;
+    --mrb-dark-surface: #333333;
+    --mrb-dark-border: #444444;
+}
+
+[data-neve-theme="dark"] .mrb-calendar-container,
+[data-neve-theme="dark"] .mrb-calendar-grid,
+[data-neve-theme="dark"] .mrb-dashboard-container {
+    background-color: var(--mrb-dark-bg) !important;
+    color: #eeeeee !important;
+}
+
+[data-neve-theme="dark"] .mrb-grid-header, 
+[data-neve-theme="dark"] .mrb-day-header,
+[data-neve-theme="dark"] .mrb-closed-slot, 
+[data-neve-theme="dark"] .mrb-weekend-day, 
+[data-neve-theme="dark"] .mrb-holiday-day {
+    background-color: var(--mrb-dark-surface) !important;
+    color: #eeeeee !important;
+    border-color: var(--mrb-dark-border) !important;
+}
+
+[data-neve-theme="dark"] .mrb-calendar-grid,
+[data-neve-theme="dark"] .mrb-calendar-grid > div {
+    border-color: var(--mrb-dark-border) !important;
+}
+
+[data-neve-theme="dark"] #mrb-room-selector,
+[data-neve-theme="dark"] .mrb-form-group input,
+[data-neve-theme="dark"] .mrb-form-group select,
+[data-neve-theme="dark"] .mrb-search-input {
+    background-color: #2a2a2a !important;
+    color: #ffffff !important;
+    border: 1px solid var(--mrb-dark-border) !important;
+}
+
+[data-neve-theme="dark"] .mrb-modal-content,
+[data-neve-theme="dark"] .mrb-attendee-list {
+    background-color: var(--mrb-dark-surface) !important;
+    color: #ffffff !important;
+}
+
+[data-neve-theme="dark"] .mrb-attendee-list label span {
+    color: #ffffff !important;
+}
+
+[data-neve-theme="dark"] .mrb-modal-close-button {
+    color: #ffffff !important;
+}
+
+[data-neve-theme="dark"] .mrb-navigation a {
+    color: #00aaff !important; 
+}
+
+[data-neve-theme="dark"] .mrb-availability-grid .mrb-time-slot {
+    background-color: #2a2a2a !important;
+    color: #eeeeee !important;
+    border-color: #444444 !important;
+}
+
+[data-neve-theme="dark"] .mrb-availability-grid .mrb-day-slot {
+    background-color: #262626!important;
+    border-color: #444444 !important;
+}
+
+[data-neve-theme="dark"] .mrb-availability-grid .mrb-room-available {
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+/* --- MODAL REFINEMENTS --- */
+/* Ensures the modal content doesn't get cut off and fields are legible */
+#mrb-booking-modal .mrb-modal-content {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+}
+
+#mrb-booking-modal h3 {
+    border-bottom: 2px solid #0073aa;
+    padding-bottom: 8px;
+    color: #333;
+}
+
+/* Fix for readonly fields like Organizer */
+#mrb-booking-modal input[readonly] {
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* --- SWITCH SLIDER STYLING --- */
+.mrb-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 22px;
+}
+
+.mrb-switch input { 
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.mrb-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.mrb-slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .mrb-slider {
+    background-color: #0073aa; /* Matches your active button color */
+}
+
+input:focus + .mrb-slider {
+    box-shadow: 0 0 1px #0073aa;
+}
+
+input:checked + .mrb-slider:before {
+    transform: translateX(22px);
+}
+
+/* --- DARK MODE MODAL FIX --- */
+/* Ensures the modal remains light-themed if the site goes dark, or stays readable */
+[data-neve-theme="dark"] #mrb-booking-modal .mrb-modal-content {
+    background-color: #2a2a2a !important;
+    border: 1px solid #444 !important;
+}
+
+[data-neve-theme="dark"] #mrb-booking-modal label,
+[data-neve-theme="dark"] #mrb-booking-modal h3 {
+    color: #ffffff !important;
+}
+/* FORCE AVAILABILITY GRID TO STRETCH */
+#mrb-availability-view-container.mrb-availability-grid {
+    display: grid !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    grid-template-columns: 100px repeat(5, 1fr) !important;
+    border-collapse: collapse !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Ensure parents don't squeeze the grid */
+.mrb-calendar-container div:has(> #mrb-availability-view-container) {
+    display: block !important;
+    width: 100% !important;
+}
+
+/* 30-MIN TIME SLOT STYLING */
+.mrb-availability-grid .mrb-time-slot {
+    font-size: 12px !important;
+    padding: 2px !important;
+    background: #f8f8f8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e5e5e5;
+}
+
+/* 2-COLUMN ROOM LAYOUT IN DAY SLOTS */
+.mrb-availability-grid .mrb-day-slot {
+    height: auto !important;
+    min-height: 30px !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    padding: 3px !important;
+    gap: 3px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+}
+
+/* ROOM BUTTON STYLING */
+.mrb-availability-grid .mrb-room-available {
+    display: block !important;
+    font-size: 10px !important;
+    padding: 3px 2px !important;
+    margin: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    border: 1px solid rgba(0,0,0,0.1);
+    color: #444 !important;
+    font-weight: 600;
+    border-radius: 4px;
+}
+
+/* SATURATED MUTED COLORS */
+#mrb-availability-view-container .mrb-room-1 { background-color: #ffcdd2 !important; border-color: #e57373; } 
+#mrb-availability-view-container .mrb-room-2 { background-color: #c8e6c9 !important; border-color: #81c784; }
+#mrb-availability-view-container .mrb-room-3 { background-color: #b2ebf2 !important; border-color: #4dd0e1; } 
+#mrb-availability-view-container .mrb-room-4 { background-color: #ffe0b2 !important; border-color: #ffb74d; }
+#mrb-availability-view-container .mrb-room-5 { background-color: #e1bee7 !important; border-color: #ba68c8; } 
+#mrb-availability-view-container .mrb-room-6 { background-color: #bbdefb !important; border-color: #64b5f6; }
+#mrb-availability-view-container .mrb-room-7 { background-color: #eeeeee !important; border-color: #bdbdbd; }
+#mrb-availability-view-container .mrb-room-19 { background-color: #dcedc8 !important; border-color: #aed581; }
+
+/* RECURRENCE OVERRIDES - Ensure full width if booked labels appear */
+.mrb-availability-grid .mrb-full-booked-label {
+    grid-column: span 2 !important;
+    font-size: 11px !important;
+    color: #dc3545;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Remove inherited weekly view line */
+.mrb-availability-grid .mrb-day-slot::after {
+    display: none !important;
+}.mrb-monthly-grid {
+    display: grid !important;
+    grid-template-columns: repeat(7, 1fr) !important;
+}
+
+.mrb-monthly-grid .mrb-day-slot {
+    height: auto !important;
+    min-height: 100px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 5px !important;
+}
+
+.mrb-monthly-grid .mrb-day-slot::after { display: none !important; }
+
+.mrb-monthly-event {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    display: block !important;
+    margin-bottom: 2px !important;
+}
+.mrb-weekly-grid {
+    display: grid !important;
+    grid-template-columns: 150px repeat(5, 1fr) !important;
+    width: 100% !important;
+}
+
+/* ALL MEETINGS GRID - Dynamic columns based on number of rooms */
+.mrb-all-meetings-grid {
+    display: grid !important;
+    /* First column is 100px for time, rest are equal width for rooms */
+    width: 100% !important;
+    overflow-x: auto;
+}
+
+/* Make sure all-meetings view slots are non-interactive */
+.mrb-all-meetings-grid .mrb-day-slot {
+    pointer-events: none !important;
+    cursor: default !important;
+}
+
+.mrb-all-meetings-grid .mrb-event {
+    pointer-events: auto !important;
+    cursor: default !important;
+}
+
+.mrb-weekly-grid .mrb-day-slot {
+    position: relative;
+    height: 60px;
+    background-color: #f7f7f7;
+    padding: 0 !important;
+}
+
+.mrb-weekly-grid .mrb-day-slot::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    border-top: 1px dotted #ccc;
+}
+
+.dur-30 { height: 50% !important; }
+.dur-60 { height: 100% !important; }
+.start-00 { top: 0 !important; }
+.start-15 { top: 25% !important; }
+.start-30 { top: 50% !important; }
+.start-45 { top: 75% !important; }
+
+/* --- WEEKLY GRID DARK MODE --- */
+[data-neve-theme="dark"] .mrb-weekly-grid .mrb-day-slot {
+    background-color: #262626 !important;
+    border-color: #444444 !important;
+}
+
+[data-neve-theme="dark"] .mrb-weekly-grid .mrb-day-slot::after {
+    border-top: 1px dotted #444444 !important;
+}
+/* TARGET ONLY THE TEXT INSIDE BOOKING/RESERVATION BLOCKS */
+.mrb-weekly-grid .non-recurring-reservation,
+.mrb-weekly-grid .weekly-reservation,
+.mrb-weekly-grid .biweekly-reservation,
+.mrb-weekly-grid .monthly-reservation,
+.mrb-weekly-grid .mrb-room-available {
+    font-weight: 500 !important;
+    font-size: 18px !important; 
+    line-height: 1.2 !important;
+    letter-spacing: 0.3px !important;
+}
+
+/* Ensure the text stays sharp in Dark Mode */
+[data-neve-theme="dark"] .mrb-weekly-grid .mrb-room-available {
+    -webkit-font-smoothing: antialiased;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.1); 
+}
+/* COMBINED WEEKLY BOOKING STYLES */
+.mrb-weekly-grid .non-recurring-reservation,
+.mrb-weekly-grid .weekly-reservation,
+.mrb-weekly-grid .biweekly-reservation,
+.mrb-weekly-grid .monthly-reservation,
+.mrb-weekly-grid .mrb-room-available {
+    /* Font Styles */
+    font-weight: 700 !important;    
+    font-size: 16px !important;    
+    line-height: 1.2 !important;
+    letter-spacing: 0.3px !important;
+    
+    /* Layout & Spacing */
+    padding: 5px 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+    
+    /* Constraint Logic */
+   
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap; 
+
+/* Specific adjustments for the shorter 30-min slots */
+.mrb-weekly-grid .dur-30 {
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+    font-size: 12px !important; 
+}
+
+/* Dark Mode Smoothing */
+[data-neve-theme="dark"] .mrb-weekly-grid .mrb-room-available {
+    -webkit-font-smoothing: antialiased;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.2);
+}

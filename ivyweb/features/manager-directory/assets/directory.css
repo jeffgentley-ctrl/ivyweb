@@ -1,0 +1,12 @@
+.ivy-directory-container { font-family: sans-serif; }
+.ivy-search-form { margin-bottom: 2rem; display: flex; gap: 10px; align-items: center; }
+.ivy-search-field { width: 100%; max-width: 400px; padding: 10px 15px; border-radius: 8px; border: 1px solid #ddd; }
+.ivy-search-submit { padding: 10px 20px; background-color: var(--imd-action); color: white; border: none; border-radius: var(--imd-card-radius, 8px); cursor: pointer; font-weight: bold; }
+.ivy-search-submit:hover { opacity: 0.9; }
+.ivy-directory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; }
+.ivy-member-card { background-color: var(--imd-member-card-bg, #f9fafb); border: 1px solid #e5e7eb; border-radius: var(--imd-card-radius, 12px); padding: 1.5rem; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; align-items: center; text-align: center; transition: transform 0.2s ease; }
+.ivy-member-card:hover { transform: translateY(-5px); }
+.ivy-photo img { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); margin-bottom: 1rem; }
+.ivy-info h3 { margin: 0 0 0.5rem; font-size: 1.5rem; font-weight: 600; color: #111827; }
+.ivy-info p { margin: 0.25rem 0; font-size: 1rem; color: #4b5563; }
+.ivy-bio { margin-top: 1rem; font-style: italic; color: #6b7280; }

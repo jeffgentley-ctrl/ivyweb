@@ -1,0 +1,217 @@
+/*
+ * One look for the deal screens (saved quote, quotes list, E-Sign), taken from
+ * the proposal PDF: Outfit headings, Inter text, lime bars, the logo's teal,
+ * pale green boxes. It only restyles the deal UI's own markup (deal.php,
+ * builder-form.php, quote-email.php, esign/views/agreements.php).
+ * It never touches the quote sheet (.tfqb-sheet) or the proposal package.
+ *
+ * Rules: one teal button = the next step (white text on teal is 6.2:1; the
+ * old green #82a71a was 2.8:1); forms open in the page, not as floating
+ * pop-ups; one colour per meaning:
+ *   amber = our move, blue = customer's move, green = done, grey = nothing to do.
+ */
+@font-face { font-family: "TQ Inter"; font-weight: 400; font-style: normal; src: url("fonts/Inter-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "TQ Inter"; font-weight: 600 700; font-style: normal; src: url("fonts/Inter-SemiBold.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "TQ Outfit"; font-weight: 400 500; font-style: normal; src: url("fonts/Outfit-Medium.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "TQ Outfit"; font-weight: 600 700; font-style: normal; src: url("fonts/Outfit-SemiBold.ttf") format("truetype"); font-display: swap; }
+
+/* Front-end page: its accent becomes the teal (links, focus, paging) */
+.tfqb-front { --tfqb-accent: #3d685c; --tfqb-accent-dark: #24443b; }
+
+/* ---------- Buttons: white by default, teal for the next step ---------- */
+.tfqb-deal .tfqb-btn, .tfqb-view-actions .tfqb-btn, .tfqb-deal-next .button,
+.tfqb-wrap .tfqb-deal .button, .tfqb-front .tfqb-deal .tfqb-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  box-sizing: border-box; min-height: 44px; height: auto; margin: 0; padding: 10px 18px;
+  font: 600 14px/1.2 "TQ Inter", "Segoe UI", Arial, sans-serif;
+  color: #1f2937; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px;
+  box-shadow: none; text-shadow: none; text-decoration: none; white-space: nowrap; cursor: pointer; vertical-align: middle;
+}
+.tfqb-deal .tfqb-btn:hover, .tfqb-view-actions .tfqb-btn:hover, .tfqb-deal-next .button:hover { border-color: #94a3b8; background: #fff; color: #1f2937; }
+.tfqb-btn.tfqb-btn-primary, .button.tfqb-btn-primary, .tfqb-front .tfqb-btn-primary,
+.tfqb-deal .tfqb-btn.tfqb-btn-primary, .tfqb-deal-next .button.button-primary {
+  background: #3d685c; border-color: #3d685c; color: #fff;
+}
+.tfqb-btn.tfqb-btn-primary:hover, .button.tfqb-btn-primary:hover, .tfqb-front .tfqb-btn-primary:hover,
+.tfqb-deal .tfqb-btn.tfqb-btn-primary:hover, .tfqb-deal-next .button.button-primary:hover {
+  background: #24443b; border-color: #24443b; color: #fff;
+}
+.tfqb-btn:focus-visible, .tfqb-deal summary:focus-visible, .tfqb-view-actions summary:focus-visible, .tfqb-deal a:focus-visible { outline: 3px solid #b5d334; outline-offset: 2px; box-shadow: none; }
+
+/* ---------- Step bar: Quote ready → Emailed → Accepted → Out for signature → Signed ---------- */
+.tfqb-deal { font-family: "TQ Inter", "Segoe UI", Arial, sans-serif; color: #1f2937; }
+/* Prefixed with .tfqb-deal so these win over tfqb_deal_css(), which prints inline after this file. */
+.tfqb-deal .tfqb-steps { margin-bottom: 16px; }
+.tfqb-deal .tfqb-steps li { font-size: 13px; padding-top: 30px; color: #9ca3af; }
+.tfqb-deal .tfqb-steps li:before { width: 24px; height: 24px; line-height: 20px; border: 2px solid #d1d5db; background: #fff; color: #9ca3af; box-sizing: border-box; font-size: 12px; }
+.tfqb-deal .tfqb-steps li:after { top: 11px; background: #cbd5e1; }
+.tfqb-deal .tfqb-steps li.is-done, .tfqb-deal .tfqb-steps li.is-now { color: #1f2937; }
+.tfqb-deal .tfqb-steps li.is-done:before { background: #3d685c; border-color: #3d685c; color: #fff; }
+.tfqb-deal .tfqb-steps li.is-done:after, .tfqb-deal .tfqb-steps li.is-now:after { background: #3d685c; }
+.tfqb-deal .tfqb-steps li.is-now:before { background: #eef5dc; border-color: #3d685c; color: #3d685c; }
+.tfqb-deal .tfqb-steps li.is-now span { font-weight: 700; color: #3d685c; }
+.tfqb-deal .tfqb-steps small { color: #6b7280; }
+
+/* ---------- The next-step box = a card with a lime bar, like the proposal's section heads ---------- */
+.tfqb-deal .tfqb-deal-next { background: #fff; border: 1px solid #d9e7b0; border-radius: 4px; padding: 0 20px 18px; font-size: 14px; line-height: 1.5; overflow: visible; }
+.tfqb-deal .tfqb-deal-next > h3 {
+  margin: 0 -20px 14px !important; padding: 10px 20px !important; border-radius: 3px 3px 0 0;
+  background: #b5d334; color: #1f2937;
+  font: 700 15px/1.3 "TQ Outfit", "Segoe UI", Arial, sans-serif !important; letter-spacing: .1em; text-transform: uppercase;
+}
+.tfqb-deal .tfqb-deal-next p { color: #4b5563; margin: 0 0 12px; }
+.tfqb-deal .tfqb-deal-row { gap: 10px; }
+.tfqb-deal .tfqb-deal-row:empty { display: none; }
+.tfqb-deal-next ol.ive-agp-steps { margin: 12px 0 14px !important; padding: 0 0 0 22px !important; font-size: 14px; }
+.tfqb-deal-next ol.ive-agp-steps li { margin: 6px 0 !important; }
+.tfqb-deal-next ol.ive-agp-steps li::marker { color: #3d685c; font-weight: 700; }
+.ive-agp-row { gap: 12px; margin: 6px 0; }
+.ive-agp-row > strong { width: 70px; font-size: 13px; color: #4b5563; }
+.ive-copy { min-height: 32px; padding: 4px 10px; font: 600 12px "TQ Inter", "Segoe UI", Arial, sans-serif; border-radius: 6px; }
+
+/* ---------- Forms open in the page, not as floating pop-ups ---------- */
+/* An open form takes its own line under the buttons and stays open until sent or closed. */
+/* The open one moves to the end of the row so the other buttons stay side by side above it. */
+.tfqb-deal .tfqb-deal-row > details[open] { flex-basis: 100%; order: 99; }
+.tfqb-deal .ive-qa-pop, .tfqb-deal .tfqb-em-pop, .tfqb-deal .tfqb-deal-msg > .tfqb-more-pop {
+  position: static !important; width: auto !important; max-width: none !important;
+  margin-top: 10px; padding: 18px 20px !important; box-shadow: none !important;
+  background: #fff; border: 1px solid #d9e7b0 !important; border-radius: 4px; font-size: 14px; color: #1f2937;
+}
+.tfqb-deal .ive-qa-pop label, .tfqb-deal .tfqb-em-pop label { font-size: 14px !important; font-weight: 600; margin: 12px 0 6px !important; }
+.tfqb-deal .ive-qa-pop input[type=text], .tfqb-deal .ive-qa-pop input[type=email], .tfqb-deal .ive-qa-pop select,
+.tfqb-deal .tfqb-em-pop input[type=text], .tfqb-deal .tfqb-em-pop select, .tfqb-deal .tfqb-em-pop textarea,
+.tfqb-deal .tfqb-deal-msg textarea {
+  min-height: 44px; padding: 10px 12px !important; border: 1px solid #d1d5db !important; border-radius: 8px !important;
+  font: 400 14px/1.4 "TQ Inter", "Segoe UI", Arial, sans-serif !important; color: #1f2937; background: #fff; box-shadow: none;
+}
+.tfqb-deal .ive-qa-pop input:focus, .tfqb-deal .ive-qa-pop select:focus, .tfqb-deal .tfqb-em-pop input:focus,
+.tfqb-deal .tfqb-em-pop select:focus, .tfqb-deal .tfqb-em-pop textarea:focus, .tfqb-deal .tfqb-deal-msg textarea:focus {
+  outline: 3px solid rgba(181, 211, 52, .6); outline-offset: 0; border-color: #3d685c !important; box-shadow: none;
+}
+.tfqb-deal .ive-qa-pop input[type=checkbox], .tfqb-deal .tfqb-em-pop input[type=checkbox] { min-height: 0; width: 18px !important; height: 18px; accent-color: #3d685c; }
+.tfqb-deal .tfqb-em-check, .tfqb-deal .ive-qa-pop label:has(input[type=checkbox]) { padding: 12px 14px; border-radius: 4px; background: #eef5dc; font-weight: 400 !important; }
+/* The open form's own button row: the summary above already says what it is */
+.tfqb-deal details[open] > summary.tfqb-btn:not(.tfqb-btn-primary) { border-color: #3d685c; background: #eef5dc; }
+.tfqb-deal .tfqb-deal-msg > summary { font-size: 14px !important; color: #3d685c; }
+
+/* ---------- Download PDF + More ---------- */
+.tfqb-view-actions { gap: 10px; }
+.tfqb-more-pop, .tfqb-deal .tfqb-more-pop { border-color: #e5e7eb; padding: 6px; }
+.tfqb-more-pop a, .tfqb-more-pop button, .tfqb-deal .tfqb-more-pop a, .tfqb-deal .tfqb-more-pop button { padding: 9px 12px; border-radius: 6px; font: 500 14px "TQ Inter", "Segoe UI", Arial, sans-serif; }
+
+/* ---------- One message style ---------- */
+.ive-qa-done { display: block !important; padding: 12px 16px !important; border-radius: 4px !important; border: 1px solid #bbf7d0; background: #f0fdf4 !important; color: #166534 !important; font-size: 14px !important; }
+.ive-qa-done[style*="fef3c7"] { border-color: #fde68a; background: #fffbeb !important; color: #854d0e !important; }
+.ive-qa-done[style*="fee2e2"], .ive-qa-done.is-error { border-color: #fecaca; background: #fef2f2 !important; color: #991b1b !important; }
+.tfqb-notice { border-radius: 4px; padding: 12px 16px; }
+
+/* ---------- Stage pills: one colour = one meaning ---------- */
+.tfqb-status { padding: 3px 10px; font-size: 12px; }
+.tfqb-status-quoted, .tfqb-front .tfqb-status-quoted { background: #f1f5f9; color: #334155; }
+.tfqb-status-sent, .tfqb-front .tfqb-status-sent { background: #dbeafe; color: #1e40af; }          /* customer's move */
+.tfqb-status-accepted, .tfqb-front .tfqb-status-accepted { background: #fef3c7; color: #854d0e; }  /* our move */
+.tfqb-status-signing, .tfqb-front .tfqb-status-signing { background: #dbeafe; color: #1e40af; }    /* customer's move */
+.tfqb-status-signed, .tfqb-front .tfqb-status-signed { background: #dcfce7; color: #166534; }      /* done */
+.tfqb-status-cancelled, .tfqb-front .tfqb-status-cancelled { background: #f1f5f9; color: #64748b; text-decoration: line-through; }
+
+/* ---------- Quotes list: stage filters read as tabs, not buttons ---------- */
+.tfqb-stages, .tfqb-front .tfqb-stages { gap: 4px; margin: 0 0 14px; border-bottom: 1px solid #e5e7eb; }
+.tfqb-stages a, .tfqb-front .tfqb-stages a {
+  padding: 10px 14px; margin-bottom: -1px; border: 0; border-bottom: 3px solid transparent; border-radius: 0;
+  background: none; font: 600 14px "TQ Inter", "Segoe UI", Arial, sans-serif; color: #4b5563;
+}
+.tfqb-stages a:hover, .tfqb-front .tfqb-stages a:hover { color: #1f2937; }
+.tfqb-stages a.is-active, .tfqb-front .tfqb-stages a.is-active { background: none; color: #1f2937; border-bottom-color: #b5d334; }
+
+@media print {
+  .tfqb-deal { display: none !important; }
+}
+
+/* ==========================================================================
+   Quote builder (New quote form) in the same look: lime-bar cards, Inter
+   text, teal for the one main action. Looks only; fields and math unchanged.
+   ========================================================================== */
+.tfqb-builder { font-family: "TQ Inter", "Segoe UI", Arial, sans-serif; color: #1f2937; }
+.tfqb-builder .tfqb-top { gap: 14px; }
+.tfqb-builder .tfqb-card { background: #fff; border: 1px solid #d9e7b0; border-radius: 4px; box-shadow: none; }
+.tfqb-builder .tfqb-top .tfqb-card { padding: 0 14px 14px; }
+/* Each card's first heading is a lime bar across its top, like the proposal's section bars */
+.tfqb-builder .tfqb-top .tfqb-card > h2:first-child,
+.tfqb-front .tfqb-builder .tfqb-top .tfqb-card > h2:first-child {
+  margin: 0 -14px 12px; padding: 9px 14px 8px; border-radius: 3px 3px 0 0;
+  background: #b5d334; color: #1f2937;
+  font: 700 14px/1.2 "TQ Outfit", "Segoe UI", Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase;
+}
+/* Later headings inside a card (module groups): small teal labels */
+.tfqb-builder .tfqb-card > h2:not(:first-child), .tfqb-front .tfqb-builder .tfqb-card > h2:not(:first-child) {
+  margin: 14px 0 4px; padding: 0 0 3px; border-bottom: 1px solid #e5edd0;
+  font: 700 11px/1.3 "TQ Inter", "Segoe UI", Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #3d685c;
+}
+.tfqb-builder .tfqb-form label { font-size: 13px; font-weight: 600; color: #1f2937; }
+.tfqb-builder .tfqb-form input[type="text"],
+.tfqb-builder .tfqb-form input[type="email"],
+.tfqb-builder .tfqb-form input[type="number"]:not(.tfqb-qty):not(.tfqb-valid-days),
+.tfqb-builder .tfqb-form select,
+.tfqb-builder .tfqb-form textarea,
+.tfqb-builder .tfqb-form #tfqb-contact-pick {
+  min-height: 38px; padding: 7px 10px !important; border: 1px solid #d1d5db; border-radius: 8px !important;
+  font: 400 14px/1.4 "TQ Inter", "Segoe UI", Arial, sans-serif; color: #1f2937; background-color: #fff; box-shadow: none;
+}
+.tfqb-builder .tfqb-form textarea { min-height: 0; }
+.tfqb-builder .tfqb-form input:focus, .tfqb-builder .tfqb-form select:focus, .tfqb-builder .tfqb-form textarea:focus {
+  outline: 3px solid rgba(181, 211, 52, .6) !important; outline-offset: 0; border-color: #3d685c !important; box-shadow: none !important;
+}
+.tfqb-builder input[type="checkbox"], .tfqb-builder input[type="radio"] { accent-color: #3d685c; }
+.tfqb-builder .tfqb-help, .tfqb-builder .tfqb-price, .tfqb-builder .tfqb-free { color: #6b7280; }
+.tfqb-builder .tfqb-mod { padding: 5px 0; }
+.tfqb-builder .tfqb-mod-name { font-size: 14px; }
+/* Steppers: rounded ends, teal on hover */
+.tfqb-builder .tfqb-step { width: 30px; border-color: #d1d5db; background: #f8faf3; color: #1f2937; }
+.tfqb-builder .tfqb-step:hover { background: #eef5dc; border-color: #3d685c; }
+.tfqb-builder .tfqb-stepper .tfqb-qty { height: 30px; border-color: #d1d5db; }
+.tfqb-builder .tfqb-step[data-step="-1"] { border-radius: 8px 0 0 8px; }
+.tfqb-builder .tfqb-step[data-step="1"] { border-radius: 0 8px 8px 0; }
+/* Free months box: the proposal's pale green */
+.tfqb-builder .tfqb-free-box { background: #eef5dc; border-color: #d9e7b0; border-radius: 4px; padding: 6px 10px 7px; }
+.tfqb-builder .tfqb-free-box .tfqb-free-head { color: #3d685c; }
+/* The one main action: Generate quote */
+.tfqb-builder .tfqb-generate .tfqb-btn, .tfqb-front .tfqb-builder .tfqb-generate .tfqb-btn {
+  min-height: 48px; padding: 12px 18px; border-radius: 8px; border: 1px solid #3d685c; background: #3d685c; color: #fff;
+  font: 700 16px/1.2 "TQ Outfit", "Segoe UI", Arial, sans-serif; letter-spacing: .02em; text-shadow: none; box-shadow: none;
+}
+.tfqb-builder .tfqb-generate .tfqb-btn:hover { background: #24443b; border-color: #24443b; color: #fff; }
+.tfqb-builder .tfqb-generate .tfqb-btn:focus-visible { outline: 3px solid #b5d334; outline-offset: 2px; }
+/* Small secondary buttons (Load from Hold List, Save as my default): white */
+.tfqb-builder .tfqb-hl-row .tfqb-btn, .tfqb-builder .tfqb-my-text .tfqb-btn {
+  min-height: 38px !important; padding: 7px 12px !important; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #1f2937;
+  font: 600 13px/1.2 "TQ Inter", "Segoe UI", Arial, sans-serif !important;
+}
+.tfqb-builder .tfqb-hl-row .tfqb-btn:hover, .tfqb-builder .tfqb-my-text .tfqb-btn:hover { border-color: #3d685c; background: #eef5dc; }
+/* Collapsed extras (Quote text & terms, Already owns): cards with a teal summary */
+.tfqb-builder details.tfqb-card { padding: 12px 16px; }
+.tfqb-builder details.tfqb-card > summary { color: #3d685c; font: 700 14px/1.3 "TQ Outfit", "Segoe UI", Arial, sans-serif; letter-spacing: .02em; }
+.tfqb-builder details.tfqb-card[open] > summary { padding-bottom: 8px; border-bottom: 1px solid #e5edd0; }
+/* Preview under the form */
+.tfqb-builder .tfqb-preview-head { font: 700 12px "TQ Inter", "Segoe UI", Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #3d685c; }
+
+/* New quote / My quotes tabs: lime underline, like the stage tabs */
+.tfqb-front .tfqb-tabs { gap: 0; border-bottom: 1px solid #e5e7eb; font-family: "TQ Inter", "Segoe UI", Arial, sans-serif; }
+.tfqb-front .tfqb-tabs a { padding: 12px 18px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: #4b5563; font-size: 14px; }
+.tfqb-front .tfqb-tabs a:hover { color: #1f2937; border-bottom-color: #d9e7b0; }
+.tfqb-front .tfqb-tabs a.is-active { color: #1f2937; background: none; border-bottom-color: #b5d334; }
+/* My quotes list */
+.tfqb-front .tfqb-list-wrap { border-color: #e5e7eb; border-radius: 4px; }
+.tfqb-front table.tfqb-list th { background: #f3f3f1; color: #4b5563; }
+.tfqb-front table.tfqb-list a { color: #3d685c; }
+.tfqb-front .tfqb-list-filters input[type="search"], .tfqb-front .tfqb-list-filters select { min-height: 38px; border-radius: 8px; border-color: #d1d5db; }
+/* Tiny number boxes (free months, already-owned counts) stay compact */
+.tfqb-builder .tfqb-form .tfqb-free-row input[type="number"],
+.tfqb-builder .tfqb-form .tfqb-owned-row input[type="number"],
+.tfqb-builder .tfqb-form .tfqb-free input[type="number"] {
+  min-height: 0 !important; height: 26px; width: 3em !important; padding: 0 2px !important; border-radius: 6px !important; font-size: 13px; text-align: center;
+}
+.tfqb-builder .tfqb-free-box .tfqb-free-items { gap: 6px 12px; }
+.tfqb-builder .tfqb-form .tfqb-free-row input[type="number"], .tfqb-builder .tfqb-form .tfqb-owned-row input[type="number"] { -moz-appearance: textfield; appearance: textfield; width: 3.2em !important; }
+.tfqb-builder .tfqb-free-row input::-webkit-outer-spin-button, .tfqb-builder .tfqb-free-row input::-webkit-inner-spin-button,
+.tfqb-builder .tfqb-owned-row input::-webkit-outer-spin-button, .tfqb-builder .tfqb-owned-row input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }

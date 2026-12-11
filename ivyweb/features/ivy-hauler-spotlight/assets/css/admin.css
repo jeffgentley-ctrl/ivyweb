@@ -1,0 +1,413 @@
+/* ════════════════════════════════════════════════════════════════════════
+   Ivy Hauler – Admin Styles
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ── Status box ─────────────────────────────────────────────────────────── */
+.ivy-status-box {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-left: 4px solid #2271b1;
+    padding: 16px 20px 20px;
+    margin: 16px 0 28px;
+    max-width: 780px;
+}
+
+.ivy-status-box h2 {
+    margin-top: 0;
+    font-size: 1.1em;
+}
+
+.ivy-status-box p {
+    margin-bottom: 8px;
+}
+
+/* ── Field-builder table ─────────────────────────────────────────────────── */
+.ivy-field-table {
+    max-width: 980px;
+    margin-bottom: 12px;
+    border-collapse: collapse;
+}
+
+.ivy-field-table th,
+.ivy-field-table td {
+    padding: 9px 10px;
+    vertical-align: middle;
+}
+
+.ivy-field-table thead th {
+    background: #f6f7f7;
+    border-bottom: 1px solid #c3c4c7;
+}
+
+.ivy-col-drag  { width: 32px; }
+.ivy-col-center { width: 80px; text-align: center !important; }
+
+/* ── Drag handle ────────────────────────────────────────────────────────── */
+.ivy-drag-handle {
+    cursor: grab;
+    color: #bbb;
+    font-size: 18px;
+    line-height: 1;
+    user-select: none;
+    text-align: center;
+}
+
+.ivy-drag-handle:active { cursor: grabbing; }
+
+/* Placeholder while dragging */
+.ivy-field-row.ui-sortable-placeholder {
+    height: 44px;
+    background: #f0f6fc;
+    border: 1px dashed #72aee6;
+    visibility: visible !important;
+}
+
+/* Highlight new rows briefly */
+.ivy-row-new {
+    animation: ivy-row-pop 0.4s ease;
+}
+
+@keyframes ivy-row-pop {
+    from { background: #e7f3ff; }
+    to   { background: transparent; }
+}
+
+/* Hover highlight */
+.ivy-field-row:hover td { background: #f9f9f9; }
+
+/* Full-width inputs inside table */
+.ivy-field-table .ivy-label-input,
+.ivy-field-table .ivy-key-input,
+.ivy-field-table select {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Remove button */
+.ivy-remove-row {
+    color: #b32d2e !important;
+    border-color: #b32d2e !important;
+    padding: 0 8px !important;
+}
+
+.ivy-remove-row:hover {
+    background: #b32d2e !important;
+    color: #fff !important;
+}
+
+/* Field-key collision warning */
+.ivy-key-warning {
+    color: #b32d2e;
+    font-size: 0.82em;
+    margin: 4px 0 0;
+    line-height: 1.4;
+}
+
+/* ── Meta box – field list ───────────────────────────────────────────────── */
+.ivy-meta-fields .ivy-field-wrap {
+    margin-bottom: 14px;
+}
+
+.ivy-meta-fields label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.ivy-meta-fields input[type="text"],
+.ivy-meta-fields input[type="email"],
+.ivy-meta-fields input[type="tel"],
+.ivy-meta-fields input[type="url"],
+.ivy-meta-fields input[type="number"],
+.ivy-meta-fields textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ivy-required {
+    color: #b32d2e;
+    margin-left: 2px;
+}
+
+/* ── State field ────────────────────────────────────────────────────────── */
+.ivy-state-input {
+    width: 60px !important;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+    font-size: 1.05em;
+    text-align: center;
+}
+
+/* ── Contacts repeater ──────────────────────────────────────────────────── */
+.ivy-contacts-list {
+    display: grid;
+    gap: 8px;
+    max-width: 520px;
+}
+
+.ivy-contact-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ivy-contact-row .ivy-contact-name,
+.ivy-contact-row .ivy-contact-title {
+    flex: 1 1 160px;
+    min-width: 120px;
+    max-width: 200px;
+}
+
+.ivy-contact-sep {
+    color: #aaa;
+    flex-shrink: 0;
+    font-weight: 300;
+}
+
+.ivy-remove-contact {
+    color: #b32d2e !important;
+    border-color: #b32d2e !important;
+    padding: 0 7px !important;
+    flex-shrink: 0;
+}
+
+.ivy-remove-contact:hover {
+    background: #b32d2e !important;
+    color: #fff !important;
+}
+
+.ivy-add-contact {
+    margin-top: 4px;
+    align-self: flex-start;
+}
+
+/* ── Style controls section ─────────────────────────────────────────────── */
+.ivy-style-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 18px 24px;
+    max-width: 780px;
+    margin-bottom: 20px;
+}
+
+.ivy-style-control {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ivy-style-control > label {
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.ivy-style-control .description {
+    font-size: 0.82em;
+    color: #666;
+    margin: 0;
+}
+
+.ivy-px-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ivy-px-label {
+    color: #666;
+    font-size: 0.85em;
+}
+
+/* ── Card Appearance: controls + live preview side by side ──────────────── */
+.ivy-style-editor {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.ivy-style-editor .ivy-style-controls {
+    flex: 1 1 420px;
+    margin-bottom: 0;
+}
+
+.ivy-style-preview-wrap {
+    flex: 0 0 340px;
+    max-width: 100%;
+}
+
+.ivy-style-preview-label {
+    margin: 0 0 8px;
+    font-weight: 600;
+    font-size: 0.9em;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.ivy-style-preview {
+    background: #f0f0f1;
+    border: 1px solid #dcdcde;
+    border-radius: 6px;
+    padding: 20px;
+}
+
+.ivy-style-preview .hauler-spotlight {
+    max-width: 100%;
+    margin: 0;
+    pointer-events: none;
+}
+
+.ivy-preview-logo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ivy-logo-max-width, 120px);
+    height: calc(var(--ivy-logo-max-width, 120px) * 0.55);
+    max-height: 70px;
+    background: #e4e4e4;
+    color: #999;
+    font-size: 0.7em;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+    .ivy-style-preview-wrap { flex-basis: 100%; }
+}
+
+/* ── Salesperson dropdown ───────────────────────────────────────────────── */
+.ivy-salesperson-select {
+    min-width: 220px;
+}
+
+/* ── Section divider (between hard-coded and custom fields) ─────────────── */
+.ivy-section-divider {
+    margin: 20px 0 16px;
+    border: none;
+    border-top: 1px solid #e0e0e0;
+}
+
+.ivy-section-label {
+    margin: 0 0 12px;
+    color: #555;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* ── Image field ────────────────────────────────────────────────────────── */
+.ivy-image-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.ivy-image-field .ivy-image-url {
+    flex: 1 1 260px;
+}
+
+.ivy-image-preview {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    margin-top: 8px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    object-fit: cover;
+}
+
+/* ── Rotation order list ────────────────────────────────────────────────── */
+.ivy-rotation-list {
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 0;
+    max-width: 600px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.ivy-rotation-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #fff;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: default;
+}
+
+.ivy-rotation-row:last-child {
+    border-bottom: none;
+}
+
+.ivy-rotation-row .ivy-drag-handle {
+    cursor: grab;
+    color: #aaa;
+    font-size: 1.1em;
+    flex-shrink: 0;
+}
+
+.ivy-rotation-row .ivy-drag-handle:active {
+    cursor: grabbing;
+}
+
+.ivy-rotation-thumb {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    border-radius: 3px;
+    border: 1px solid #eee;
+    background: #f9f9f9;
+    flex-shrink: 0;
+}
+
+.ivy-rotation-thumb--empty {
+    display: inline-block;
+    background: #e8e8e8;
+}
+
+.ivy-rotation-title {
+    flex: 1;
+    font-weight: 500;
+}
+
+.ivy-rotation-edit {
+    flex-shrink: 0;
+}
+
+/* ── Danger zone (Reset Stats) ──────────────────────────────────────────── */
+.ivy-danger-zone {
+    margin-top: 40px;
+    padding: 16px 20px 20px;
+    border: 1px solid #e5a6a6;
+    border-left: 4px solid #b32d2e;
+    background: #fdf0f0;
+    max-width: 780px;
+    border-radius: 3px;
+}
+
+.ivy-danger-zone h2 {
+    margin-top: 0;
+    color: #b32d2e;
+    font-size: 1.1em;
+}
+
+.ivy-reset-btn {
+    background: #b32d2e !important;
+    border-color: #8a1f20 !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+}
+
+.ivy-reset-btn:hover {
+    background: #8a1f20 !important;
+    border-color: #6e1718 !important;
+}

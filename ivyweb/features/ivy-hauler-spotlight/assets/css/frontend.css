@@ -1,0 +1,825 @@
+/* ════════════════════════════════════════════════════════════════════════
+   Ivy Hauler – Frontend Styles
+   Full card · Mini card · Leaderboard · Engagement bar
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ── CSS custom properties (defaults; overridden by admin style settings) ── */
+:root {
+    --ivy-logo-max-width: 120px;
+    --ivy-name-font-size: 26px;
+    --ivy-accent:         #2271b1;
+    --ivy-card-bg:        #ffffff;
+    --ivy-radius:         10px;
+    --ivy-label-color:    #555555;
+}
+
+/* ── Hide theme page title on single Hauler profile pages ───────────────── */
+/* WordPress adds body.single-hauler automatically for hauler CPT singles.   */
+/* The selectors below cover the most common theme title patterns.           */
+body.single-hauler .entry-title,
+body.single-hauler .page-title,
+body.single-hauler .post-title,
+body.single-hauler h1.title {
+    display: none !important;
+}
+
+/* ── Shared base ────────────────────────────────────────────────────────── */
+.hauler-spotlight,
+.hauler-mini,
+.hauler-leaderboard {
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.hauler-empty {
+    color: #888;
+    font-style: italic;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   FULL SPOTLIGHT CARD
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.hauler-spotlight {
+    background: var(--ivy-card-bg);
+    border: 1px solid #e0e0e0;
+    border-radius: var(--ivy-radius);
+    padding: 28px 32px;
+    max-width: 720px;
+    margin: 0 auto;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+}
+
+/* "Current Spotlight" badge — only shown when the card is showing the
+   naturally-rotating spotlight (not a forced/single-hauler view) */
+.hauler-spotlight-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #1a3c5e 0%, var(--ivy-accent) 100%);
+    color: #fff;
+    font-size: 0.72em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+}
+
+/* Header: name + state left, logo right */
+.hauler-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.hauler-header-left {
+    flex: 1;
+}
+
+.hauler-title {
+    margin: 0 0 6px;
+    font-size: var(--ivy-name-font-size);
+}
+
+/* Location line in header */
+.hauler-header-location {
+    font-size: 0.88em;
+    color: var(--ivy-label-color);
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+.hauler-logo {
+    max-width: var(--ivy-logo-max-width) !important;
+    max-height: var(--ivy-logo-max-width) !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* Fields + image side by side */
+.hauler-lower-section {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.hauler-lower-section .hauler-fields {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Customer image — sits to the right of the fields */
+.hauler-customer-image-wrap {
+    flex-shrink: 0;
+}
+
+.hauler-customer-image {
+    max-width: 140px;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    object-fit: cover;
+    cursor: zoom-in;
+    transition: opacity 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.hauler-customer-image:hover {
+    opacity: 0.9;
+    transform: scale(1.03);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+/* Lightbox overlay */
+.ivy-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+}
+
+.ivy-lightbox.open {
+    display: flex;
+}
+
+.ivy-lightbox img {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 8px 48px rgba(0,0,0,0.6);
+    cursor: default;
+}
+
+.ivy-lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 28px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2.4em;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.75;
+    padding: 0;
+}
+
+.ivy-lightbox-close:hover { opacity: 1; }
+
+/* About */
+.hauler-about {
+    font-size: 0.97em;
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* Dynamic fields */
+.hauler-fields {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.hauler-field {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.hauler-label {
+    font-weight: 600;
+    color: var(--ivy-label-color);
+    min-width: 150px;
+    flex-shrink: 0;
+}
+
+.hauler-label::after { content: ':'; }
+
+.hauler-value      { color: #222; }
+.hauler-multiline  { white-space: pre-line; }
+
+.hauler-link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.hauler-link:hover { color: #2271b1; }
+
+.hauler-field--image {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.hauler-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    margin-top: 6px;
+    display: block;
+}
+
+/* ── Engagement bar ─────────────────────────────────────────────────────── */
+.hauler-engagement {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid #f0f0f0;
+    margin-top: 4px;
+}
+
+.hauler-engagement-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.hauler-view-count {
+    font-size: 0.83em;
+    color: #888;
+}
+
+.hauler-my-progress {
+    font-size: 0.83em;
+    color: #888;
+}
+
+/* Reaction button */
+.ivy-react-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    line-height: 1.5;
+}
+
+.ivy-react-btn:hover {
+    background: #fff3e0;
+    border-color: #f4a261;
+}
+
+.ivy-react-btn.ivy-reacted {
+    background: #fff3e0;
+    border-color: #e07020;
+    color: #c05010;
+    font-weight: 600;
+}
+
+.ivy-react-btn:active { transform: scale(0.94); }
+
+.ivy-react-btn:disabled { opacity: 0.6; cursor: default; }
+
+/* Rotation countdown */
+.hauler-rotation-note {
+    margin: 14px 0 0;
+    font-size: 0.8em;
+    color: #bbb;
+    text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 540px) {
+    .hauler-spotlight      { padding: 20px 16px; }
+    .hauler-lower-section  { flex-direction: column; }
+    .hauler-customer-image { max-width: 100%; }
+    .hauler-field          { flex-direction: column; gap: 2px; }
+    .hauler-label          { min-width: unset; }
+    .hauler-engagement     { flex-direction: column; align-items: flex-start; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   MINI CARD  [hauler_mini]
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Mini card is now an <a> — reset link styles */
+/* Outer link wrapper */
+a.hauler-mini-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    max-width: 380px;
+    transition: transform 0.15s;
+}
+
+a.hauler-mini-link:hover {
+    transform: translateY(-2px);
+}
+
+a.hauler-mini-link:hover .hauler-mini {
+    box-shadow: 0 4px 18px rgba(0,0,0,0.13);
+}
+
+/* Inner div — handles border, radius, clipping */
+.hauler-mini {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    max-width: 380px;
+    width: 100%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    transition: box-shadow 0.15s;
+}
+
+/* Badge strip */
+.hauler-mini-badge {
+    background: linear-gradient(90deg, #1a3c5e 0%, var(--ivy-accent) 100%);
+    color: #fff;
+    font-size: 0.75em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+}
+
+/* Body: logo + text */
+.hauler-mini-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 16px 12px;
+    text-align: center;
+}
+
+.hauler-mini-logo {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 3px;
+}
+
+.hauler-mini-info { width: 100%; }
+
+.hauler-mini-title {
+    margin: 0 0 5px;
+    font-size: 1.05em;
+    line-height: 1.2;
+}
+
+.hauler-mini-about {
+    margin: 0;
+    font-size: 0.84em;
+    color: #666;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Footer: stats + CTA */
+.hauler-mini-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px 14px;
+    border-top: 1px solid #f0f0f0;
+    gap: 10px;
+}
+
+.hauler-mini-stats {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hauler-mini-stat {
+    font-size: 0.83em;
+    color: #888;
+}
+
+/* Mini reaction button */
+.ivy-react-btn--mini {
+    padding: 3px 10px;
+    font-size: 0.83em;
+}
+
+/* CTA link */
+.hauler-mini-cta {
+    display: inline-block;
+    background: var(--ivy-accent);
+    color: #fff !important;
+    text-decoration: none !important;
+    font-size: 0.82em;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 5px;
+    white-space: nowrap;
+    transition: background 0.15s, filter 0.15s;
+}
+
+.hauler-mini-cta:hover { filter: brightness(0.85); }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   LEADERBOARD  [hauler_leaderboard]
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.hauler-leaderboard {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 22px 24px 20px;
+    max-width: 480px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.hauler-lb-title {
+    margin: 0 0 4px;
+    font-size: 1.1em;
+}
+
+.hauler-lb-sub {
+    margin: 0 0 16px;
+    font-size: 0.83em;
+    color: #888;
+}
+
+.hauler-lb-list {
+    list-style: none;
+    margin: 0 0 14px;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+}
+
+.hauler-lb-item {
+    display: grid;
+    grid-template-columns: 28px 32px 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    transition: background 0.1s;
+}
+
+.hauler-lb-item:hover   { background: #f9f9f9; }
+.hauler-lb-item.hauler-lb-you {
+    background: #f0f6ff;
+    border: 1px solid #cce0f5;
+}
+
+.hauler-lb-rank {
+    font-size: 0.85em;
+    font-weight: 700;
+    color: #555;
+    text-align: center;
+}
+
+.hauler-lb-avatar {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 50% !important;
+    display: block;
+}
+
+.hauler-lb-name {
+    font-size: 0.9em;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hauler-lb-name em {
+    font-size: 0.85em;
+    color: #2271b1;
+    font-style: normal;
+    margin-left: 4px;
+}
+
+.hauler-lb-score {
+    font-size: 0.83em;
+    font-weight: 700;
+    color: #444;
+    white-space: nowrap;
+    text-align: right;
+}
+
+/* Progress bar inside each row */
+.hauler-lb-bar-wrap {
+    grid-column: 1 / -1;
+    background: #f0f0f0;
+    border-radius: 3px;
+    height: 4px;
+    margin-top: -2px;
+}
+
+.hauler-lb-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #2271b1, #4a9fd5);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+}
+
+.hauler-lb-my-score,
+.hauler-lb-not-ranked {
+    font-size: 0.84em;
+    color: #666;
+    margin: 4px 0 0;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 10px;
+}
+
+.hauler-lb-empty {
+    color: #888;
+    font-style: italic;
+    margin: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   "NEW THIS WEEK" MINI CARD ANIMATION
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@keyframes ivy-new-pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(34, 113, 177, 0.5); }
+    60%  { box-shadow: 0 0 0 8px rgba(34, 113, 177, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 113, 177, 0); }
+}
+
+@keyframes ivy-badge-shine {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+.hauler-mini-link--new .hauler-mini {
+    animation: ivy-new-pulse 1.8s ease 0.3s 3;
+    border-color: #2271b1;
+}
+
+.hauler-mini-link--new .hauler-mini-badge {
+    background: linear-gradient(
+        90deg,
+        #1a3c5e 0%,
+        #2271b1 40%,
+        #5aa3d8 50%,
+        #2271b1 60%,
+        #1a3c5e 100%
+    );
+    background-size: 200% auto;
+    animation: ivy-badge-shine 2.4s linear infinite;
+}
+
+/* ======================================================================
+   STATE & CONTACTS field display
+   ====================================================================== */
+
+.hauler-state {
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Contacts list */
+.hauler-contacts {
+    display: grid;
+    gap: 4px;
+}
+
+.hauler-contact {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 0.95em;
+    flex-wrap: wrap;
+}
+
+.hauler-contact-name {
+    font-weight: 600;
+    color: #222;
+}
+
+.hauler-contact-title {
+    color: #666;
+    font-size: 0.9em;
+}
+
+.hauler-contact-title::before {
+    content: '\2014';
+    margin-right: 4px;
+    color: #bbb;
+}
+
+/* Contacts: label stays left, stacked names sit to the right */
+.hauler-field--contacts {
+    align-items: flex-start;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ALL HAULERS GRID  [hauler_all]
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.hauler-all {
+    display: grid;
+    gap: 20px;
+}
+
+.hauler-all--cols-1 { grid-template-columns: 1fr; }
+.hauler-all--cols-2 { grid-template-columns: repeat(2, 1fr); }
+.hauler-all--cols-3 { grid-template-columns: repeat(3, 1fr); }
+.hauler-all--cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* Each card is a clickable <a> tag */
+.hauler-all-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--ivy-card-bg);
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    text-decoration: none !important;
+    color: inherit;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.hauler-all-card:hover {
+    box-shadow: 0 6px 24px rgba(0,0,0,0.13);
+    transform: translateY(-3px);
+}
+
+/* Accent strip — matches the mini card badge style */
+.hauler-all-card-header {
+    background: linear-gradient(90deg, #1a3c5e 0%, var(--ivy-accent) 100%);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 70px;
+}
+
+.hauler-all-logo {
+    max-width: 80px;
+    max-height: 52px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 5px;
+    padding: 4px 6px;
+    flex-shrink: 0;
+}
+
+/* When no logo: placeholder keeps the header height consistent */
+.hauler-all-logo-placeholder {
+    width: 44px;
+    height: 44px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.hauler-all-card-title-wrap {
+    flex: 1;
+    min-width: 0;
+}
+
+.hauler-all-name {
+    margin: 0 0 3px;
+    font-size: 1em;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hauler-all-location {
+    margin: 0;
+    font-size: 0.78em;
+    color: rgba(255,255,255,0.8);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Card body: excerpt text */
+.hauler-all-card-body {
+    flex: 1;
+    padding: 14px 16px 12px;
+}
+
+.hauler-all-excerpt {
+    margin: 0;
+    font-size: 0.86em;
+    color: #555;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Footer: solid CTA button matching mini card */
+.hauler-all-card-footer {
+    padding: 10px 16px 14px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.hauler-all-cta {
+    display: inline-block;
+    background: var(--ivy-accent);
+    color: #fff !important;
+    font-size: 0.82em;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 5px;
+    transition: filter 0.15s;
+}
+
+.hauler-all-card:hover .hauler-all-cta {
+    filter: brightness(0.88);
+}
+
+@media (max-width: 640px) {
+    .hauler-all--cols-2,
+    .hauler-all--cols-3,
+    .hauler-all--cols-4 { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+    .hauler-all--cols-3,
+    .hauler-all--cols-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PREV / NEXT NAVIGATION  (single hauler page)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.hauler-prev-next {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 720px;
+    margin: 16px auto 0;
+    padding-top: 14px;
+}
+
+.hauler-prev-next-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ivy-accent);
+    text-decoration: none;
+    font-size: 0.88em;
+    font-weight: 600;
+    max-width: 40%;
+}
+
+.hauler-prev-next-link:hover { text-decoration: underline; }
+
+.hauler-prev-next-link--next {
+    justify-content: flex-end;
+    text-align: right;
+    margin-left: auto;
+}
+
+.hauler-prev-next-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hauler-prev-next-arrow { flex-shrink: 0; }
+
+.hauler-prev-next-all {
+    font-size: 0.8em;
+    color: #888;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.hauler-prev-next-all:hover { color: #555; text-decoration: underline; }
+
+@media (max-width: 540px) {
+    .hauler-prev-next-link { max-width: none; }
+    .hauler-prev-next-link--next .hauler-prev-next-title { display: none; }
+    .hauler-prev-next-link--prev .hauler-prev-next-title { display: none; }
+}

@@ -1,0 +1,6 @@
+.ivy-download-grid { display: grid; grid-template-columns: repeat(var(--ivy-grid-cols, 5), 1fr); gap: 20px; margin: 20px 0; }
+.ivy-download-item { background: #fff; border: 1px solid #eee; padding: 15px; border-radius: 8px; text-align: center; }
+.ivy-download-thumb-wrapper { height: 120px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; overflow: hidden; }
+.ivy-download-thumb-wrapper img { max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; border-radius: 4px; display: block; }
+.ivy-download-thumb { max-height: 100%; width: auto; border-radius: 4px; }
+.ivy-download-button { display: block; background: #0073aa; color: #fff !important; text-decoration: none !important; padding: 8px 12px; border-radius: 4px; font-size: 0.85rem; font-weight: 600; }

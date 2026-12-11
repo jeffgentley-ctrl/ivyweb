@@ -1,0 +1,547 @@
+/* ============================================================
+   1. GLOBAL DASHBOARD STRUCTURE
+   ============================================================ */
+.ivy-dash-card {
+    border-radius: var(--ivy-card-radius, 12px) !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 8px 20px rgba(0,0,0,0.07) !important;
+    border: 1px solid rgba(0,0,0,0.06) !important;
+    transition: box-shadow 0.2s ease, transform 0.2s ease !important;
+}
+
+
+.ivy-dash-card:hover {
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1), 0 12px 28px rgba(0,0,0,0.11) !important;
+    transform: translateY(-2px);
+}
+
+/* Section title */
+.ivy-dash-card:not(.card-hero-leaf) .ivy-section-title {
+    position: absolute !important;
+    top: 0 !important; left: 0 !important; right: 0 !important;
+    margin: 0 !important;
+    padding: 4px 0px !important;
+    width: 100% !important;
+    display: block !important;
+    text-align: center !important;
+    font-family: 'Roboto', sans-serif !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+    font-size: 1.1rem !important;
+
+    z-index: 10;
+    box-sizing: border-box !important;
+}
+
+/* Content padding — tighter header = less wasted space */
+.ivy-dash-card .dash-card-content,
+.ivy-dash-card .ivy-sidebar-container,
+.ivy-dash-card .ivy-leadership-box {
+    padding: 10px !important;
+    padding-top: var(--ivy-header-padding, 10px) !important;
+    position: relative !important;
+    background: transparent !important;
+}
+
+/* Greeting */
+.ivy-greeting-wrapper,
+.ivy-greeting {
+    display: block !important;
+	font-family: 'Roboto', sans-serif !important;
+    text-align: center !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+}
+
+.ivy-greeting {
+    font-size: clamp(1.6rem, 3vw, 2.4rem) !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.5px !important;
+    color: #1e293b !important;
+}
+
+html[data-neve-theme="dark"] .ivy-greeting {
+    color: #e2e8f0 !important;
+}
+
+/* ============================================================
+   2. GLOBAL TYPOGRAPHY & LISTS
+   ============================================================ */
+.ivy-dash-card .sidebar-list-item,
+.ivy-dash-card .sidebar-list-date {
+    font-size: 1.0rem !important;
+    font-weight: 400 !important;
+    color: #000 !important;
+}
+
+.ivy-dash-card .sidebar-list-item {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;   
+    min-height: 0 !important;      /* Reset any forced height */
+    line-height: 1 !important;    /* Shrink the text container */
+    border-bottom: 1px solid rgba(0,0,0,0.07) !important;
+}
+/* 1. Target the span that wraps the name and emoji */
+.ivy-dash-card .sidebar-list-item span {
+    display: flex !important;
+    align-items: center !important;
+    line-height: 1 !important;
+    padding: 4px 0 !important; /* <--- THIS controls the actual spacing now */
+}
+
+/* 2. Target the emoji image specifically */
+.ivy-dash-card .sidebar-list-item img.emoji {
+    height: 1.1em !important;
+    width: 1.1em !important;
+    margin: 0 6px 0 0 !important;
+    vertical-align: middle !important;
+}
+
+.ivy-dash-card .sidebar-list-item:last-child {
+    border-bottom: none !important;
+}
+
+.ivy-dash-card .sidebar-list-date {
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    opacity: 0.55 !important;
+    white-space: nowrap !important;
+    margin-left: 10px !important;
+}
+
+.ivy-dash-card .sidebar-sublabel {
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+    color: #000!important;
+    opacity: 0.5 !important;
+    margin: 8px 0 8px 0 !important;
+    padding-bottom: 0 !important;
+    border-bottom: none !important;
+}
+
+/* Bamboo sub-section labels (Celebrations) */
+.bamboo-styled-label {
+    font-size: 0.65rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.7px !important;
+    color: #1e293b !important;
+    background: transparent !important;
+    border-bottom: none !important;   
+    padding: 0 0 0 8px !important;
+    margin-bottom: 12px !important;
+    text-align: left !important;
+}
+
+/* ============================================================
+   3. SPECIFIC CARD OVERRIDES
+   ============================================================ */
+
+/* MRB DASHBOARD CARD */
+
+.card-mrb.ivy-dash-card { background-color: var(--meeting-bg, #c4e0ad) !important; }
+.card-mrb.ivy-dash-card,
+.card-mrb.ivy-dash-card .dash-card-content,
+.card-mrb.ivy-dash-card * { color: #2c3e50 !important; }
+.card-mrb.ivy-dash-card .dash-card-content {
+    display: flex !important; flex-direction: column !important; text-align: center !important;
+}
+
+/* Date header */
+.card-mrb .dash-card-content > div:first-child > div:first-child {
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+    color: #000 !important;
+    margin-bottom: 6px !important;
+}
+
+/* Prev / Today / Next nav row */
+.card-mrb .mrb-nav-btn,
+.card-mrb .mrb-today-link {
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+    color: #1e293b !important;
+    text-decoration: none !important;
+    padding: 3px 10px !important;
+    border-radius: 50px !important;
+    background: rgba(0,0,0,0.08) !important;
+}
+
+/* Booking items */
+.card-mrb .mrb-booking-item {
+    padding: 6px 0 !important;
+    border-bottom: 1px solid rgba(0,0,0,0.08) !important;
+}
+.card-mrb .mrb-booking-item:last-of-type {
+    border-bottom: none !important;
+}
+
+/* Time label */
+.card-mrb .mrb-booking-item > div:nth-child(1) {
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+    color: #1e293b !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+    margin-bottom: 2px !important;
+}
+
+/* Meeting title */
+.card-mrb .mrb-booking-item > div:nth-child(2) {
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    line-height: 1.3 !important;
+}
+
+/* Room name */
+.card-mrb .mrb-booking-item > div:nth-child(3) {
+    font-size: 0.88rem !important;
+    font-style: normal !important;
+    color: #2C3E50;
+    margin-top: 1px !important;
+}
+
+/* Open Meetings toggle row */
+.card-mrb .dash-card-content > div[style*="margin-top: 25px"]:first-of-type {
+    margin-top: 10px !important;
+}
+.card-mrb .dash-card-content span[style*="font-size: 13px"] {
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    color: rgba(44,62,80,0.6) !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* Book a Meeting button */
+.card-mrb .ivy-main-btn {
+    width: auto !important;
+    padding: 8px 24px !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    border-radius: 50px !important;
+    letter-spacing: 0.3px !important;
+	color: #fff !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15) !important;
+}
+
+/* --- OUT TODAY --- */
+.card-out.ivy-dash-card { background-color: var(--out-bg, #dea9a9) !important; }
+.card-out.ivy-dash-card .sidebar-list-item { border-bottom: none !important; }
+.card-out.ivy-dash-card .ivy-sidebar-container { padding-top: 50px !important; }
+.card-out.ivy-dash-card .sidebar-list-item { font-weight: 500 !important; }
+
+/* --- EVENTS --- */
+.card-events.ivy-dash-card { background-color: var(--events-bg, #e3b98a) !important; }
+.card-events.ivy-dash-card [class*="events"],
+.card-events.ivy-dash-card .ivy-upcoming-events-wrapper { padding-top: 45px !important; display: block !important; }
+.card-events.ivy-dash-card .sidebar-list-item { font-weight: 500 !important; margin-bottom: 0 !important; }
+.card-events.ivy-dash-card .sidebar-list-date { font-weight: 700 !important; opacity: 0.65 !important; }
+
+/* --- CELEBRATE --- */
+.card-celebrate.ivy-dash-card { background-color: var(--blue-bg, #a8cfe0) !important; }
+.card-celebrate.ivy-dash-card .sidebar-list-item { border-bottom: none !important; }
+.card-celebrate.ivy-dash-card .ivy-sidebar-container { padding-top: 56px !important; }
+.card-celebrate.ivy-dash-card .sidebar-list-item { font-weight: 500 !important; align-items: flex-start !important; }
+.ivy-celebrate-name { font-size: 0.88rem !important; }
+.ivy-celebrate-year { font-size: 0.88rem !important; opacity: 0.6 !important; font-weight: 500 !important; display: block !important; margin-top: 1px !important; color: #000000;}
+
+/* --- LEADERSHIP NOTES --- */
+.card-notes.ivy-dash-card { background-color: var(--blue-bg, #a8cfe0) !important; }
+.card-notes.ivy-dash-card div[style*="padding: 20px"] { padding-top: 56px !important; }
+.card-notes.ivy-dash-card .ivy-box-date {
+    font-size: 0.72rem !important; font-weight: 700 !important;
+    color: rgba(0,0,0,0.4) !important; margin-bottom: 10px !important;
+    text-transform: uppercase !important; letter-spacing: 1px !important; opacity: 1 !important;
+}
+.card-notes.ivy-dash-card .ivy-auto-bullets { margin-top: 0 !important; }
+.card-notes.ivy-dash-card .ivy-auto-bullets li {
+    color: #1e293b !important; margin-bottom: 5px !important;
+    line-height: 1.45 !important; font-size: 0.88rem !important;
+}
+.card-notes.ivy-dash-card a[style*="text-decoration: underline"],
+.card-notes.ivy-dash-card a[style*="color: #fff"] {
+    display: inline-block; color: #1e293b !important;
+    border-color: #1e293b !important; font-size: 0.78rem !important;
+    margin-top: 8px !important; font-weight: 700 !important;
+}
+.card-notes.ivy-dash-card .dash-card-content,
+.card-notes.ivy-dash-card div[style*="padding"],
+.card-notes [style*="color: #fff"] { color: #1e293b !important; }
+
+/* --- RESOURCES & LINKS --- */
+.card-resources.ivy-dash-card { background-color: var(--blue-bg, #a8cfe0) !important; }
+.card-resources.ivy-dash-card .ivy-menu-wrap { padding-top: 56px !important; }
+.card-resources.ivy-dash-card .ivy-menu-wrap ul {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+    padding: 14px !important;
+    margin: 0 !important;
+    list-style: none !important;
+    align-items: flex-start !important;
+}
+.card-resources.ivy-dash-card .ivy-menu-wrap li {
+    display: block !important;
+}
+.card-resources.ivy-dash-card .ivy-menu-wrap li a {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 5px !important;
+    background: rgba(255,255,255,0.5) !important;
+    color: #1e293b !important;
+    font-weight: 600 !important;
+    font-size: 0.78rem !important;
+    letter-spacing: 0.2px !important;
+    text-decoration: none !important;
+    padding: 5px 12px !important;
+    border-radius: 50px !important;
+    border: 1px solid rgba(255,255,255,0.65) !important;
+    transition: all 0.15s ease !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.07) !important;
+}
+.card-resources.ivy-dash-card .ivy-menu-wrap li a i,
+.card-resources.ivy-dash-card .ivy-menu-wrap li a em {
+    font-size: 0.85rem !important;
+    margin-bottom: 0 !important;
+    display: inline !important;
+    opacity: 0.75 !important;
+}
+.card-resources.ivy-dash-card .ivy-menu-wrap li a:hover {
+    background: rgba(255,255,255,0.85) !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12) !important;
+    transform: translateY(-1px) !important;
+}
+
+
+/* --- CLUBS --- */
+.ivy-dash-card.card-clubs .club-link,
+.ivy-dash-card.card-clubs button.club-link {
+   
+    padding: 5px 14px !important;
+    border-radius: 50px !important;
+    color: #1e293b !important;
+    text-decoration: none !important;
+    border: 1px solid rgba(255,255,255,0.6) !important;
+    font-weight: 600 !important;
+    font-size: 0.78rem !important;
+    letter-spacing: 0.2px !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.07) !important;
+    transition: all 0.15s ease !important;
+    cursor: pointer !important;
+}
+
+.ivy-dash-card.card-clubs .club-link:hover,
+.ivy-dash-card.card-clubs button.club-link:hover {
+    background: rgba(255,255,255,0.75) !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ============================================================
+   4. FORMS & OVERLAYS
+   ============================================================ */
+#ivy-personal-form-overlay input { background-color: #ffffff !important; color: #1e293b !important; border: 1px solid #cbd5e1 !important; }
+#ivy-personal-form-overlay input:focus { outline: none !important; border-color: #2c3e50 !important; background-color: #f8fafc !important; box-shadow: 0 0 0 3px rgba(44,62,80,0.1) !important; }
+#ivy-personal-form-overlay button:hover { filter: brightness(1.1); transform: translateY(-1px); }
+#ivy-personal-form-overlay input:-webkit-autofill,
+#ivy-personal-form-overlay input:-webkit-autofill:hover,
+#ivy-personal-form-overlay input:-webkit-autofill:focus { -webkit-text-fill-color: #1e293b !important; -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important; transition: background-color 5000s ease-in-out 0s; }
+#ivy-personal-form-overlay input::placeholder { color: #94a3b8 !important; opacity: 1; }
+
+/* ============================================================
+   5. UTILITY & RESPONSIVE
+   ============================================================ */
+.card-grid .card {
+    background: #ffffff !important; padding: 20px !important;
+    position: static !important; display: block !important;
+    border: 1px solid #e2e8f0 !important; border-radius: 10px !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+}
+
+@media (max-width: 1024px) {
+    .ivy-dashboard-row { flex-direction: column !important; gap: 10px !important; }
+    .ivy-dashboard-row > div { width: 100% !important; }
+}
+
+/* ============================================================
+   EVENTS PAGE VARIANTS
+   ============================================================ */
+.card-events-page .card-events.ivy-dash-card {
+    position: relative !important; display: flex !important;
+    flex-direction: column !important; background-color: #e3b98a !important;
+    border-radius: 12px !important; margin: 20px 0 !important;
+    border: 1px solid rgba(0,0,0,0.06) !important; height: auto !important;
+}
+.card-events-page .card-events.ivy-dash-card .ivy-section-title {
+    position: relative !important; top: auto !important; left: auto !important;
+    right: auto !important; background-color: rgba(0,0,0,0.15) !important;
+    padding: 11px 18px !important; text-align: left !important;
+    width: 100% !important; display: block !important;
+}
+.card-events-page .card-events.ivy-dash-card .ivy-events-list {
+    padding: 16px 20px !important; padding-top: 12px !important; display: block !important;
+}
+.card-events-page .card-events.ivy-dash-card .sidebar-list-item {
+    font-weight: 500 !important; margin-bottom: 0 !important;
+    display: flex !important; justify-content: space-between !important;
+    align-items: center !important; border-bottom: 1px solid rgba(0,0,0,0.06) !important;
+    padding: 7px 0 !important;
+}
+.card-events-page .card-events.ivy-dash-card .sidebar-list-date { font-weight: 700 !important; opacity: 0.65 !important; }
+
+.card-grid .card-events-standard {
+    background-color: #e3b98a !important; border-radius: 12px !important;
+    overflow: hidden !important; display: flex !important; flex-direction: column !important;
+    border: 1px solid rgba(0,0,0,0.06) !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 6px 20px rgba(0,0,0,0.07) !important;
+    margin: 0 !important; grid-column: span 2 !important;
+}
+.card-grid .card-events-standard .events-page-title {
+    background-color: rgba(0,0,0,0.15) !important; color: rgba(255,255,255,0.92) !important;
+    padding: 11px 18px !important; text-align: left !important; font-weight: 700 !important;
+    text-transform: uppercase !important; font-size: 0.68rem !important;
+    letter-spacing: 1.8px !important; display: block !important;
+}
+.card-grid .card-events-standard .events-page-list { padding: 16px 20px !important; }
+.card-grid .card-events-standard .events-page-item {
+    font-size: 0.88rem !important; font-weight: 500 !important;
+    display: flex !important; justify-content: space-between !important;
+    padding: 7px 0 !important; border-bottom: 1px solid rgba(0,0,0,0.06) !important;
+    color: #2c3e50 !important;
+}
+.card-grid .card-events-standard .events-page-date { font-weight: 700 !important; opacity: 0.65 !important; }
+
+@media (max-width: 768px) {
+    .card-grid .card-events-standard { grid-column: span 1 !important; }
+}
+/* ── BetterDocs Dark Mode Overrides ─────────────────────────────────────────
+   Neve uses [data-neve-theme="dark"] as its dark mode selector.
+   BetterDocs doesn't respond to it natively so we force the styles here.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* ── BetterDocs Dark Mode Overrides ─────────────────────────────────────────
+   Neve uses [data-neve-theme="dark"] on <html> as its dark mode selector.
+   BetterDocs doesn't respond to it natively so we force the styles here.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* Search input wrapper — dark background */
+html[data-neve-theme="dark"] .betterdocs-searchform-input-wrap {
+    background-color: #2a2a2a !important;
+    border: 1px solid #444 !important;
+}
+
+/* Search field — light text on dark background */
+html[data-neve-theme="dark"] .betterdocs-search-field,
+html[data-neve-theme="dark"] .betterdocs-searchform input[type="search"],
+html[data-neve-theme="dark"] .betterdocs-searchform input[type="text"],
+html[data-neve-theme="dark"] .betterdocs-search input[type="search"],
+html[data-neve-theme="dark"] .betterdocs-search input[type="text"],
+html[data-neve-theme="dark"] .betterdocs-search-modal input,
+html[data-neve-theme="dark"] #betterdocs-search-input {
+    background-color: transparent !important;
+    color: #eeeeee !important;
+    border-color: transparent !important;
+}
+
+/* Placeholder text */
+html[data-neve-theme="dark"] .betterdocs-search-field::placeholder,
+html[data-neve-theme="dark"] .betterdocs-searchform input::placeholder,
+html[data-neve-theme="dark"] .betterdocs-search input::placeholder,
+html[data-neve-theme="dark"] #betterdocs-search-input::placeholder {
+    color: #999 !important;
+}
+
+/* Search icon and close icon */
+html[data-neve-theme="dark"] .docs-search-icon path,
+html[data-neve-theme="dark"] .docs-search-close path {
+    fill: #cccccc !important;
+}
+html[data-neve-theme="dark"] .docs-search-loader {
+    stroke: #cccccc !important;
+}
+
+/* Sidebar search bar */
+html[data-neve-theme="dark"] .betterdocs-sidebar-search {
+    background-color: #2a2a2a !important;
+    border: 1px solid #444 !important;
+}
+html[data-neve-theme="dark"] .betterdocs-search-command {
+    color: #ffffff !important;
+}
+html[data-neve-theme="dark"] .command-key {
+    background: #444 !important;
+    color: #ccc !important;
+    border: 1px solid #555 !important;
+}
+
+/* Search results dropdown */
+html[data-neve-theme="dark"] .betterdocs-search-result-wrap,
+html[data-neve-theme="dark"] .betterdocs-search-results,
+html[data-neve-theme="dark"] .betterdocs-live-search-result,
+html[data-neve-theme="dark"] .betterdocs-search-result,
+html[data-neve-theme="dark"] .betterdocs-search-result-list,
+html[data-neve-theme="dark"] .betterdocs-search-result-container {
+    background-color: #1e1e1e !important;
+    border-color: #444 !important;
+    color: #eeeeee !important;
+}
+
+html[data-neve-theme="dark"] .betterdocs-search-result a,
+html[data-neve-theme="dark"] .betterdocs-live-search-result a,
+html[data-neve-theme="dark"] .betterdocs-search-result-list a {
+    color: #7ab8f5 !important;
+}
+
+html[data-neve-theme="dark"] .betterdocs-search-result a:hover,
+html[data-neve-theme="dark"] .betterdocs-live-search-result a:hover {
+    background-color: #333 !important;
+    color: #fff !important;
+}
+
+/* Search button */
+html[data-neve-theme="dark"] .betterdocs-search-button,
+html[data-neve-theme="dark"] .betterdocs-search-submit {
+    background-color: #0073aa !important;
+    color: #fff !important;
+    border-color: #0073aa !important;
+}
+
+/* Search modal */
+html[data-neve-theme="dark"] .betterdocs-search-modal,
+html[data-neve-theme="dark"] .betterdocs-modal-content {
+    background-color: #1e1e1e !important;
+    color: #eeeeee !important;
+}
+
+html[data-neve-theme="dark"] .betterdocs-search-heading,
+html[data-neve-theme="dark"] .betterdocs-search-title {
+    color: #eeeeee !important;
+}
+
+html[data-neve-theme="dark"] .betterdocs-not-found {
+    color: #aaa !important;
+}
+
+/* Light mode — explicit reset to ensure nothing bleeds from dark overrides */
+html[data-neve-theme="light"] .betterdocs-searchform-input-wrap {
+    background-color: #ffffff !important;
+    border-color: #ddd !important;
+}
+html[data-neve-theme="light"] .betterdocs-search-field,
+html[data-neve-theme="light"] #betterdocs-search-input {
+    background-color: transparent !important;
+    color: #444b54 !important;
+}
